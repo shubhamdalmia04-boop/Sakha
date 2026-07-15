@@ -1,0 +1,15 @@
+{
+  "name": "@sakha/whisper-local-plugin",
+  "version": "2026.6.11",
+  "private": true,
+  "description": "Local-only realtime speech-to-text via whisper.cpp. No cloud fallback.",
+  "type": "module",
+  "devDependencies": {
+    "@sakha/plugin-sdk": "workspace:*"
+  },
+  "sakha": {
+    "extensions": [
+      "./index.ts"
+    ]
+  }
+}

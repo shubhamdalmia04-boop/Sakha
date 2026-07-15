@@ -1,0 +1,12 @@
+{
+  "name": "@sakha/parallel-plugin",
+  "version": "2026.6.11",
+  "lockfileVersion": 3,
+  "requires": true,
+  "packages": {
+    "": {
+      "name": "@sakha/parallel-plugin",
+      "version": "2026.6.11"
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "name": "@sakha/llama-cpp-provider",
+  "version": "2026.6.11",
+  "description": "Sakha llama.cpp embedding provider plugin",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sakha/sakha"
+  },
+  "type": "module",
+  "optionalDependencies": {
+    "node-llama-cpp": "3.18.1"
+  },
+  "devDependencies": {
+    "@sakha/plugin-sdk": "workspace:*"
+  },
+  "sakha": {
+    "extensions": [
+      "./index.ts"
+    ],
+    "install": {
+      "npmSpec": "@sakha/llama-cpp-provider",
+      "defaultChoice": "npm",
+      "minHostVersion": ">=2026.6.2"
+    },
+    "compat": {
+      "pluginApi": ">=2026.6.11"
+    },
+    "build": {
+      "sakhaVersion": "2026.6.11"
+    },
+    "release": {
+      "bundleRuntimeDependencies": false,
+      "publishToSakhaHub": true,
+      "publishToNpm": true
+    }
+  }
+}

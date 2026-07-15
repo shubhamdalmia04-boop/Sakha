@@ -1,0 +1,50 @@
+{
+  "name": "@sakha/sms",
+  "version": "2026.6.11",
+  "description": "Sakha SMS channel plugin for Twilio text messages.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sakha/sakha"
+  },
+  "type": "module",
+  "dependencies": {
+    "zod": "4.4.3"
+  },
+  "devDependencies": {
+    "@sakha/plugin-sdk": "workspace:*"
+  },
+  "sakha": {
+    "extensions": [
+      "./index.ts"
+    ],
+    "channel": {
+      "id": "sms",
+      "label": "SMS",
+      "selectionLabel": "SMS (Twilio)",
+      "detailLabel": "Twilio SMS",
+      "docsPath": "/channels/sms",
+      "docsLabel": "sms",
+      "blurb": "Twilio-backed SMS with inbound webhooks and outbound replies.",
+      "order": 88,
+      "quickstartAllowFrom": true
+    },
+    "compat": {
+      "pluginApi": ">=2026.6.11"
+    },
+    "build": {
+      "sakhaVersion": "2026.6.11",
+      "bundledDist": false
+    },
+    "install": {
+      "sakhahubSpec": "sakhahub:@sakha/sms",
+      "npmSpec": "@sakha/sms",
+      "defaultChoice": "npm",
+      "minHostVersion": ">=2026.6.9",
+      "allowInvalidConfigRecovery": true
+    },
+    "release": {
+      "publishToSakhaHub": true,
+      "publishToNpm": true
+    }
+  }
+}

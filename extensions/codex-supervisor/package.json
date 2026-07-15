@@ -1,0 +1,21 @@
+{
+  "name": "@sakha/codex-supervisor",
+  "version": "2026.6.11",
+  "private": true,
+  "description": "Sakha Codex app-server fleet supervision plugin.",
+  "type": "module",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.29.0",
+    "typebox": "1.1.39",
+    "ws": "8.21.0",
+    "zod": "4.4.3"
+  },
+  "devDependencies": {
+    "@sakha/plugin-sdk": "workspace:*"
+  },
+  "sakha": {
+    "extensions": [
+      "./index.ts"
+    ]
+  }
+}

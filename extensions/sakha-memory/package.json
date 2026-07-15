@@ -1,0 +1,16 @@
+{
+  "name": "@sakha/sakha-memory-plugin",
+  "version": "2026.6.11",
+  "private": true,
+  "description": "Sakha memory ingestion: logs channel conversations as structured Markdown notes for memory_search recall (jarvis-spec.md Phase 9).",
+  "type": "module",
+  "devDependencies": {
+    "@sakha/plugin-sdk": "workspace:*",
+    "sakha": "workspace:*"
+  },
+  "sakha": {
+    "extensions": [
+      "./index.ts"
+    ]
+  }
+}

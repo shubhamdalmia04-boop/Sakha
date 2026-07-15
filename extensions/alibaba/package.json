@@ -1,0 +1,15 @@
+{
+  "name": "@sakha/alibaba-provider",
+  "version": "2026.6.11",
+  "private": true,
+  "description": "Sakha Alibaba Model Studio video provider plugin",
+  "type": "module",
+  "devDependencies": {
+    "@sakha/plugin-sdk": "workspace:*"
+  },
+  "sakha": {
+    "extensions": [
+      "./index.ts"
+    ]
+  }
+}

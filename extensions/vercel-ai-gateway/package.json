@@ -1,0 +1,35 @@
+{
+  "name": "@sakha/vercel-ai-gateway-provider",
+  "version": "2026.6.11",
+  "description": "Sakha Vercel AI Gateway provider plugin",
+  "type": "module",
+  "devDependencies": {
+    "@sakha/plugin-sdk": "workspace:*"
+  },
+  "sakha": {
+    "extensions": [
+      "./index.ts"
+    ],
+    "install": {
+      "sakhahubSpec": "sakhahub:@sakha/vercel-ai-gateway-provider",
+      "npmSpec": "@sakha/vercel-ai-gateway-provider",
+      "defaultChoice": "npm",
+      "minHostVersion": ">=2026.6.9"
+    },
+    "compat": {
+      "pluginApi": ">=2026.6.11"
+    },
+    "build": {
+      "sakhaVersion": "2026.6.11",
+      "bundledDist": false
+    },
+    "release": {
+      "publishToSakhaHub": true,
+      "publishToNpm": true
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sakha/sakha"
+  }
+}

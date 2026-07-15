@@ -1,0 +1,237 @@
+{
+  "compilerOptions": {
+    "allowImportingTsExtensions": true,
+    "allowSyntheticDefaultImports": true,
+    "declaration": true,
+    "esModuleInterop": true,
+    "experimentalDecorators": true,
+    "forceConsistentCasingInFileNames": true,
+    "isolatedModules": true,
+    "lib": ["DOM", "DOM.Iterable", "ES2023", "ScriptHost"],
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "noImplicitOverride": true,
+    "noImplicitReturns": true,
+    "noEmit": true,
+    "noEmitOnError": true,
+    "noUncheckedSideEffectImports": true,
+    "outDir": "dist",
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "target": "es2023",
+    "types": ["node"],
+    "useDefineForClassFields": false,
+    "verbatimModuleSyntax": true,
+    "paths": {
+      "sakha/extension-api": ["./src/extensionAPI.ts"],
+      "sakha/plugin-sdk": ["./src/plugin-sdk/index.ts"],
+      "sakha/plugin-sdk/*": ["./src/plugin-sdk/*.ts"],
+      "@sakha/agent-core": ["./packages/agent-core/src/index.ts"],
+      "@sakha/agent-core/*": ["./packages/agent-core/src/*"],
+      "@sakha/llm-core": ["./packages/llm-core/src/index.ts"],
+      "@sakha/llm-core/diagnostics": ["./packages/llm-core/src/utils/diagnostics.ts"],
+      "@sakha/llm-core/event-stream": ["./packages/llm-core/src/utils/event-stream.ts"],
+      "@sakha/llm-core/validation": ["./packages/llm-core/src/validation.ts"],
+      "@sakha/llm-core/*": ["./packages/llm-core/src/*"],
+      "@sakha/llm-runtime": ["./packages/llm-runtime/src/index.ts"],
+      "@sakha/llm-runtime/*": ["./packages/llm-runtime/src/*"],
+      "@sakha/model-catalog-core": ["./packages/model-catalog-core/src/index.ts"],
+      "@sakha/model-catalog-core/configured-model-refs": [
+        "./packages/model-catalog-core/src/configured-model-refs.ts"
+      ],
+      "@sakha/model-catalog-core/model-catalog-normalize": [
+        "./packages/model-catalog-core/src/model-catalog-normalize.ts"
+      ],
+      "@sakha/model-catalog-core/model-catalog-refs": [
+        "./packages/model-catalog-core/src/model-catalog-refs.ts"
+      ],
+      "@sakha/model-catalog-core/model-catalog-types": [
+        "./packages/model-catalog-core/src/model-catalog-types.ts"
+      ],
+      "@sakha/model-catalog-core/provider-id": [
+        "./packages/model-catalog-core/src/provider-id.ts"
+      ],
+      "@sakha/model-catalog-core/provider-model-id-normalization": [
+        "./packages/model-catalog-core/src/provider-model-id-normalization.ts"
+      ],
+      "@sakha/model-catalog-core/provider-model-id-normalize": [
+        "./packages/model-catalog-core/src/provider-model-id-normalize.ts"
+      ],
+      "@sakha/model-catalog-core/*": ["./packages/model-catalog-core/src/*"],
+      "@sakha/gateway-client": ["./packages/gateway-client/src/index.ts"],
+      "@sakha/gateway-client/*": ["./packages/gateway-client/src/*"],
+      "@sakha/gateway-protocol": ["./packages/gateway-protocol/src/index.ts"],
+      "@sakha/gateway-protocol/client-info": [
+        "./packages/gateway-protocol/src/client-info.ts"
+      ],
+      "@sakha/gateway-protocol/connect-error-details": [
+        "./packages/gateway-protocol/src/connect-error-details.ts"
+      ],
+      "@sakha/gateway-protocol/schema": ["./packages/gateway-protocol/src/schema.ts"],
+      "@sakha/gateway-protocol/startup-unavailable": [
+        "./packages/gateway-protocol/src/startup-unavailable.ts"
+      ],
+      "@sakha/gateway-protocol/version": ["./packages/gateway-protocol/src/version.ts"],
+      "@sakha/gateway-protocol/*": ["./packages/gateway-protocol/src/*"],
+      "@sakha/media-generation-core": ["./packages/media-generation-core/src/index.ts"],
+      "@sakha/media-generation-core/capability-model-ref": [
+        "./packages/media-generation-core/src/capability-model-ref.ts"
+      ],
+      "@sakha/media-generation-core/catalog": [
+        "./packages/media-generation-core/src/catalog.ts"
+      ],
+      "@sakha/media-generation-core/model-ref": [
+        "./packages/media-generation-core/src/model-ref.ts"
+      ],
+      "@sakha/media-generation-core/normalization": [
+        "./packages/media-generation-core/src/normalization.ts"
+      ],
+      "@sakha/media-generation-core/*": ["./packages/media-generation-core/src/*"],
+      "@sakha/media-core": ["./packages/media-core/src/index.ts"],
+      "@sakha/media-core/base64": ["./packages/media-core/src/base64.ts"],
+      "@sakha/media-core/constants": ["./packages/media-core/src/constants.ts"],
+      "@sakha/media-core/content-length": ["./packages/media-core/src/content-length.ts"],
+      "@sakha/media-core/file-name": ["./packages/media-core/src/file-name.ts"],
+      "@sakha/media-core/inbound-path-policy": [
+        "./packages/media-core/src/inbound-path-policy.ts"
+      ],
+      "@sakha/media-core/inline-image-data-url": [
+        "./packages/media-core/src/inline-image-data-url.ts"
+      ],
+      "@sakha/media-core/media-source-url": [
+        "./packages/media-core/src/media-source-url.ts"
+      ],
+      "@sakha/media-core/mime": ["./packages/media-core/src/mime.ts"],
+      "@sakha/media-core/read-byte-stream-with-limit": [
+        "./packages/media-core/src/read-byte-stream-with-limit.ts"
+      ],
+      "@sakha/media-core/read-response-with-limit": [
+        "./packages/media-core/src/read-response-with-limit.ts"
+      ],
+      "@sakha/media-core/*": ["./packages/media-core/src/*"],
+      "@sakha/media-understanding-common": [
+        "./packages/media-understanding-common/src/index.ts"
+      ],
+      "@sakha/media-understanding-common/*": [
+        "./packages/media-understanding-common/src/*"
+      ],
+      "@sakha/markdown-core": ["./packages/markdown-core/src/index.ts"],
+      "@sakha/markdown-core/code-spans": ["./packages/markdown-core/src/code-spans.ts"],
+      "@sakha/markdown-core/fences": ["./packages/markdown-core/src/fences.ts"],
+      "@sakha/markdown-core/frontmatter": ["./packages/markdown-core/src/frontmatter.ts"],
+      "@sakha/markdown-core/ir": ["./packages/markdown-core/src/ir.ts"],
+      "@sakha/markdown-core/render": ["./packages/markdown-core/src/render.ts"],
+      "@sakha/markdown-core/render-aware-chunking": [
+        "./packages/markdown-core/src/render-aware-chunking.ts"
+      ],
+      "@sakha/markdown-core/tables": ["./packages/markdown-core/src/tables.ts"],
+      "@sakha/markdown-core/types": ["./packages/markdown-core/src/types.ts"],
+      "@sakha/markdown-core/*": ["./packages/markdown-core/src/*"],
+      "@sakha/normalization-core": ["./packages/normalization-core/src/index.ts"],
+      "@sakha/normalization-core/boolean-coercion": [
+        "./packages/normalization-core/src/boolean-coercion.ts"
+      ],
+      "@sakha/normalization-core/number-coercion": [
+        "./packages/normalization-core/src/number-coercion.ts"
+      ],
+      "@sakha/normalization-core/record-coerce": [
+        "./packages/normalization-core/src/record-coerce.ts"
+      ],
+      "@sakha/normalization-core/string-coerce": [
+        "./packages/normalization-core/src/string-coerce.ts"
+      ],
+      "@sakha/normalization-core/string-normalization": [
+        "./packages/normalization-core/src/string-normalization.ts"
+      ],
+      "@sakha/normalization-core/*": ["./packages/normalization-core/src/*"],
+      "@sakha/acp-core": ["./packages/acp-core/src/index.ts"],
+      "@sakha/acp-core/meta": ["./packages/acp-core/src/meta.ts"],
+      "@sakha/acp-core/numeric-options": ["./packages/acp-core/src/numeric-options.ts"],
+      "@sakha/acp-core/normalize-text": ["./packages/acp-core/src/normalize-text.ts"],
+      "@sakha/acp-core/record-shared": ["./packages/acp-core/src/record-shared.ts"],
+      "@sakha/acp-core/session": ["./packages/acp-core/src/session.ts"],
+      "@sakha/acp-core/session-interaction-mode": [
+        "./packages/acp-core/src/session-interaction-mode.ts"
+      ],
+      "@sakha/acp-core/session-lineage-meta": [
+        "./packages/acp-core/src/session-lineage-meta.ts"
+      ],
+      "@sakha/acp-core/types": ["./packages/acp-core/src/types.ts"],
+      "@sakha/acp-core/runtime/error-text": [
+        "./packages/acp-core/src/runtime/error-text.ts"
+      ],
+      "@sakha/acp-core/runtime/errors": ["./packages/acp-core/src/runtime/errors.ts"],
+      "@sakha/acp-core/runtime/session-identifiers": [
+        "./packages/acp-core/src/runtime/session-identifiers.ts"
+      ],
+      "@sakha/acp-core/runtime/session-identity": [
+        "./packages/acp-core/src/runtime/session-identity.ts"
+      ],
+      "@sakha/acp-core/runtime/types": ["./packages/acp-core/src/runtime/types.ts"],
+      "@sakha/acp-core/*": ["./packages/acp-core/src/*"],
+      "@sakha/terminal-core": ["./packages/terminal-core/src/index.ts"],
+      "@sakha/terminal-core/ansi": ["./packages/terminal-core/src/ansi.ts"],
+      "@sakha/terminal-core/decorative-emoji": [
+        "./packages/terminal-core/src/decorative-emoji.ts"
+      ],
+      "@sakha/terminal-core/health-style": [
+        "./packages/terminal-core/src/health-style.ts"
+      ],
+      "@sakha/terminal-core/links": ["./packages/terminal-core/src/links.ts"],
+      "@sakha/terminal-core/note": ["./packages/terminal-core/src/note.ts"],
+      "@sakha/terminal-core/osc-progress": ["./packages/terminal-core/src/osc-progress.ts"],
+      "@sakha/terminal-core/palette": ["./packages/terminal-core/src/palette.ts"],
+      "@sakha/terminal-core/progress-line": [
+        "./packages/terminal-core/src/progress-line.ts"
+      ],
+      "@sakha/terminal-core/prompt-select-styled": [
+        "./packages/terminal-core/src/prompt-select-styled.ts"
+      ],
+      "@sakha/terminal-core/prompt-select-styled-params": [
+        "./packages/terminal-core/src/prompt-select-styled-params.ts"
+      ],
+      "@sakha/terminal-core/prompt-style": [
+        "./packages/terminal-core/src/prompt-style.ts"
+      ],
+      "@sakha/terminal-core/restore": ["./packages/terminal-core/src/restore.ts"],
+      "@sakha/terminal-core/safe-text": ["./packages/terminal-core/src/safe-text.ts"],
+      "@sakha/terminal-core/stream-writer": [
+        "./packages/terminal-core/src/stream-writer.ts"
+      ],
+      "@sakha/terminal-core/table": ["./packages/terminal-core/src/table.ts"],
+      "@sakha/terminal-core/terminal-link": [
+        "./packages/terminal-core/src/terminal-link.ts"
+      ],
+      "@sakha/terminal-core/theme": ["./packages/terminal-core/src/theme.ts"],
+      "@sakha/terminal-core/*": ["./packages/terminal-core/src/*"],
+      "@sakha/net-policy": ["./packages/net-policy/src/index.ts"],
+      "@sakha/net-policy/ip": ["./packages/net-policy/src/ip.ts"],
+      "@sakha/net-policy/ipv4": ["./packages/net-policy/src/ipv4.ts"],
+      "@sakha/net-policy/redact-sensitive-url": [
+        "./packages/net-policy/src/redact-sensitive-url.ts"
+      ],
+      "@sakha/net-policy/url-protocol": ["./packages/net-policy/src/url-protocol.ts"],
+      "@sakha/net-policy/url-userinfo": ["./packages/net-policy/src/url-userinfo.ts"],
+      "@sakha/net-policy/*": ["./packages/net-policy/src/*"],
+      "@sakha/web-content-core": ["./packages/web-content-core/src/index.ts"],
+      "@sakha/web-content-core/provider-runtime-shared": [
+        "./packages/web-content-core/src/provider-runtime-shared.ts"
+      ],
+      "@sakha/web-content-core/*": ["./packages/web-content-core/src/*"],
+      "@sakha/speech-core": ["./packages/speech-core/runtime-api.ts"],
+      "@sakha/speech-core/api": ["./packages/speech-core/api.ts"],
+      "@sakha/speech-core/runtime-api": ["./packages/speech-core/runtime-api.ts"],
+      "@sakha/speech-core/speaker": ["./packages/speech-core/speaker.ts"],
+      "@sakha/speech-core/voice-models": ["./packages/speech-core/voice-models.ts"],
+      "@sakha/speech-core/*": ["./packages/speech-core/*"],
+      "@sakha/sdk": ["./packages/sdk/src/index.ts"],
+      "@sakha/plugin-sdk": ["./src/plugin-sdk/index.ts"],
+      "@sakha/plugin-sdk/*": ["./src/plugin-sdk/*.ts"],
+      "sakha/plugin-sdk/account-id": ["./src/plugin-sdk/account-id.ts"],
+      "@sakha/*": ["./extensions/*"]
+    }
+  },
+  "include": ["src/**/*", "ui/**/*", "extensions/**/*", "packages/**/*"],
+  "exclude": ["node_modules", "dist", "**/dist/**"]
+}

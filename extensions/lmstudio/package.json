@@ -1,0 +1,12 @@
+{
+  "name": "@sakha/lmstudio-provider",
+  "version": "2026.6.11",
+  "private": true,
+  "description": "Sakha LM Studio provider plugin",
+  "type": "module",
+  "sakha": {
+    "extensions": [
+      "./index.ts"
+    ]
+  }
+}

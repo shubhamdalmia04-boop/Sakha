@@ -1,0 +1,10 @@
+{
+  "name": "@sakha/image-generation-core",
+  "version": "2026.6.11",
+  "private": true,
+  "description": "Sakha image generation runtime package",
+  "type": "module",
+  "devDependencies": {
+    "@sakha/plugin-sdk": "workspace:*"
+  }
+}

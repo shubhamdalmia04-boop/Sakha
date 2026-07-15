@@ -1,0 +1,14 @@
+{
+  "signingRepo": "git@github.com:sakha/apps-signing.git",
+  "signingBranch": "main",
+  "assetPath": "android/sakha",
+  "uploadKeystoreEncryptedFile": "upload-keystore.jks.enc",
+  "gradlePropertiesEncryptedFile": "gradle.properties.enc",
+  "materializedRoot": "apps/android/build/release-signing",
+  "gradlePropertyNames": [
+    "SAKHA_ANDROID_STORE_FILE",
+    "SAKHA_ANDROID_STORE_PASSWORD",
+    "SAKHA_ANDROID_KEY_ALIAS",
+    "SAKHA_ANDROID_KEY_PASSWORD"
+  ]
+}

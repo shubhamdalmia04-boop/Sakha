@@ -1,0 +1,29 @@
+{
+  "name": "@sakha/memory-core",
+  "version": "2026.6.11",
+  "private": true,
+  "description": "Sakha core memory search plugin",
+  "type": "module",
+  "dependencies": {
+    "chokidar": "5.0.0",
+    "json5": "2.2.3",
+    "typebox": "1.1.39"
+  },
+  "devDependencies": {
+    "@sakha/plugin-sdk": "workspace:*",
+    "sakha": "workspace:*"
+  },
+  "peerDependencies": {
+    "sakha": ">=2026.6.11"
+  },
+  "peerDependenciesMeta": {
+    "sakha": {
+      "optional": true
+    }
+  },
+  "sakha": {
+    "extensions": [
+      "./index.ts"
+    ]
+  }
+}

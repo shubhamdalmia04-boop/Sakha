@@ -1,0 +1,30 @@
+{
+  "name": "@sakha/oc-path",
+  "version": "2026.6.11",
+  "private": true,
+  "description": "Sakha oc:// workspace path plugin",
+  "type": "module",
+  "dependencies": {
+    "commander": "14.0.3",
+    "jsonc-parser": "3.3.1",
+    "markdown-it": "14.2.0",
+    "yaml": "2.9.0"
+  },
+  "devDependencies": {
+    "@sakha/plugin-sdk": "workspace:*",
+    "sakha": "workspace:*"
+  },
+  "peerDependencies": {
+    "sakha": ">=2026.6.11"
+  },
+  "peerDependenciesMeta": {
+    "sakha": {
+      "optional": true
+    }
+  },
+  "sakha": {
+    "extensions": [
+      "./index.ts"
+    ]
+  }
+}

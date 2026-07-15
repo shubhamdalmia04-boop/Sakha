@@ -1,0 +1,38 @@
+{
+  "name": "@sakha/qa-lab",
+  "version": "2026.6.11",
+  "private": true,
+  "description": "Sakha QA lab plugin with private debugger UI and scenario runner",
+  "type": "module",
+  "dependencies": {
+    "@copilotkit/aimock": "1.27.3",
+    "@modelcontextprotocol/sdk": "1.29.0",
+    "playwright-core": "1.60.0",
+    "yaml": "2.9.0",
+    "zod": "4.4.3"
+  },
+  "devDependencies": {
+    "@sakha/discord": "workspace:*",
+    "@sakha/plugin-sdk": "workspace:*",
+    "@sakha/slack": "workspace:*",
+    "@sakha/whatsapp": "workspace:*",
+    "@openclaw/crabline": "0.1.9",
+    "sakha": "workspace:*"
+  },
+  "peerDependencies": {
+    "sakha": ">=2026.6.11"
+  },
+  "peerDependenciesMeta": {
+    "sakha": {
+      "optional": true
+    }
+  },
+  "sakha": {
+    "extensions": [
+      "./index.ts"
+    ],
+    "compat": {
+      "pluginApi": ">=2026.6.11"
+    }
+  }
+}

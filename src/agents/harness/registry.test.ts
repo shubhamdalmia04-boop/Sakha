@@ -1,0 +1,186 @@
+// Exercises agent harness registration, ownership metadata, and selection handoff.
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import type { SakhaConfig } from "../../config/types.sakha.js";
+import {
+  clearAgentHarnesses,
+  disposeRegisteredAgentHarnesses,
+  getRegisteredAgentHarness,
+  listRegisteredAgentHarnesses,
+  registerAgentHarness,
+  resetRegisteredAgentHarnessSessions,
+  restoreRegisteredAgentHarnesses,
+} from "./registry.js";
+import { selectAgentHarness } from "./selection.js";
+import type { AgentHarness } from "./types.js";
+
+const originalRuntime = process.env.SAKHA_AGENT_RUNTIME;
+
+beforeEach(() => {
+  clearAgentHarnesses();
+});
+
+afterEach(() => {
+  clearAgentHarnesses();
+  if (originalRuntime == null) {
+    delete process.env.SAKHA_AGENT_RUNTIME;
+  } else {
+    process.env.SAKHA_AGENT_RUNTIME = originalRuntime;
+  }
+});
+
+function makeHarness(
+  id: string,
+  options: {
+    priority?: number;
+    providers?: string[];
+  } = {},
+): AgentHarness {
+  // Test harnesses keep support decisions provider-scoped so selection tests
+  // can distinguish registration from runtime-policy preference.
+  const providers = options.providers?.map((provider) => provider.trim().toLowerCase());
+  return {
+    id,
+    label: id,
+    supports: (ctx) =>
+      !providers || providers.includes(ctx.provider.trim().toLowerCase())
+        ? { supported: true, priority: options.priority ?? 10 }
+        : { supported: false },
+    async runAttempt() {
+      throw new Error("not used");
+    },
+  };
+}
+
+function providerRuntimeConfig(provider: string, runtime: string): SakhaConfig {
+  return {
+    models: {
+      providers: {
+        [provider]: {
+          baseUrl: "https://api.sakha.test/v1",
+          agentRuntime: { id: runtime },
+          models: [],
+        },
+      },
+    },
+  } as SakhaConfig;
+}
+
+describe("agent harness registry", () => {
+  it("registers and retrieves a harness with owner metadata", () => {
+    const harness = makeHarness("custom");
+    registerAgentHarness(harness, { ownerPluginId: "plugin-a" });
+
+    const registeredHarness = getRegisteredAgentHarness("custom");
+    expect(registeredHarness?.harness.id).toBe("custom");
+    expect(registeredHarness?.harness.pluginId).toBe("plugin-a");
+    expect(registeredHarness?.ownerPluginId).toBe("plugin-a");
+    expect(listRegisteredAgentHarnesses().map((entry) => entry.harness.id)).toEqual(["custom"]);
+  });
+
+  it("restores a registry snapshot", () => {
+    registerAgentHarness(makeHarness("a"));
+    const snapshot = listRegisteredAgentHarnesses();
+    registerAgentHarness(makeHarness("b"));
+
+    restoreRegisteredAgentHarnesses(snapshot);
+
+    expect(listRegisteredAgentHarnesses().map((entry) => entry.harness.id)).toEqual(["a"]);
+  });
+
+  it("dispatches generic session reset to registered harnesses", async () => {
+    const resets: unknown[] = [];
+    registerAgentHarness({
+      ...makeHarness("custom"),
+      reset: async (params) => {
+        resets.push(params);
+      },
+    });
+
+    await resetRegisteredAgentHarnessSessions({
+      sessionId: "session-1",
+      sessionKey: "agent:main:session-1",
+      sessionFile: "/tmp/session.jsonl",
+      reason: "reset",
+    });
+
+    expect(resets).toEqual([
+      {
+        sessionId: "session-1",
+        sessionKey: "agent:main:session-1",
+        sessionFile: "/tmp/session.jsonl",
+        reason: "reset",
+      },
+    ]);
+  });
+
+  it("disposes registered harness runtime state", async () => {
+    const dispose = vi.fn(async () => undefined);
+    registerAgentHarness({
+      ...makeHarness("custom"),
+      dispose,
+    });
+
+    await disposeRegisteredAgentHarnesses();
+
+    expect(dispose).toHaveBeenCalledTimes(1);
+  });
+
+  it("keeps model-specific harnesses behind plugin registration in auto mode", () => {
+    // Auto mode should not select a model-specific runtime until the owning
+    // plugin has registered its harness in this process.
+    process.env.SAKHA_AGENT_RUNTIME = "auto";
+
+    expect(selectAgentHarness({ provider: "plugin-models", modelId: "custom-1" }).id).toBe("sakha");
+
+    registerAgentHarness(makeHarness("custom", { providers: ["plugin-models"] }), {
+      ownerPluginId: "plugin-a",
+    });
+
+    expect(selectAgentHarness({ provider: "plugin-models", modelId: "custom-1" }).id).toBe(
+      "custom",
+    );
+  });
+
+  it("falls back to Sakha for other models", () => {
+    process.env.SAKHA_AGENT_RUNTIME = "auto";
+
+    expect(selectAgentHarness({ provider: "anthropic", modelId: "sonnet-4.6" }).id).toBe("sakha");
+  });
+
+  it("lets a plugin harness win in auto mode by priority", () => {
+    process.env.SAKHA_AGENT_RUNTIME = "auto";
+    registerAgentHarness(makeHarness("plugin-harness", { priority: 200 }), {
+      ownerPluginId: "plugin-a",
+    });
+
+    expect(selectAgentHarness({ provider: "codex", modelId: "gpt-5.4" }).id).toBe("plugin-harness");
+  });
+
+  it("honors explicit provider Sakha runtime policy", () => {
+    registerAgentHarness(makeHarness("plugin-harness", { priority: 200 }), {
+      ownerPluginId: "plugin-a",
+    });
+
+    expect(
+      selectAgentHarness({
+        provider: "codex",
+        modelId: "gpt-5.4",
+        config: providerRuntimeConfig("codex", "sakha"),
+      }).id,
+    ).toBe("sakha");
+  });
+
+  it("honors explicit provider plugin runtime policy when the plugin harness is registered", () => {
+    registerAgentHarness(makeHarness("custom", { providers: ["anthropic"] }), {
+      ownerPluginId: "plugin-a",
+    });
+
+    expect(
+      selectAgentHarness({
+        provider: "anthropic",
+        modelId: "sonnet-4.6",
+        config: providerRuntimeConfig("anthropic", "custom"),
+      }).id,
+    ).toBe("custom");
+  });
+});

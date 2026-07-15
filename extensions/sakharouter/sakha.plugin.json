@@ -1,0 +1,37 @@
+{
+  "id": "sakharouter",
+  "activation": {
+    "onStartup": false
+  },
+  "enabledByDefault": true,
+  "providers": ["sakharouter"],
+  "setup": {
+    "providers": [
+      {
+        "id": "sakharouter",
+        "envVars": ["SAKHAROUTER_API_KEY"]
+      }
+    ]
+  },
+  "providerAuthChoices": [
+    {
+      "provider": "sakharouter",
+      "method": "api-key",
+      "choiceId": "sakharouter-api-key",
+      "choiceLabel": "SakhaRouter proxy key",
+      "choiceHint": "Approved models through one managed key",
+      "groupId": "sakharouter",
+      "groupLabel": "SakhaRouter",
+      "groupHint": "Managed model access and quotas",
+      "optionKey": "sakharouterApiKey",
+      "cliFlag": "--sakharouter-api-key",
+      "cliOption": "--sakharouter-api-key <key>",
+      "cliDescription": "SakhaRouter proxy key"
+    }
+  ],
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  }
+}

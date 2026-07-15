@@ -1,0 +1,18 @@
+{
+  "name": "@sakha/calendar-macos-plugin",
+  "version": "2026.6.11",
+  "private": true,
+  "description": "Sakha local macOS Calendar plugin (read events, add events). No network access.",
+  "type": "module",
+  "dependencies": {
+    "typebox": "1.1.39"
+  },
+  "devDependencies": {
+    "@sakha/plugin-sdk": "workspace:*"
+  },
+  "sakha": {
+    "extensions": [
+      "./index.ts"
+    ]
+  }
+}

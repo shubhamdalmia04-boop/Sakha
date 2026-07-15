@@ -1,0 +1,8 @@
+# This is a personal, single-maintainer fork. The elaborate multi-team
+# CODEOWNERS rules from upstream OpenClaw were removed here since they
+# referenced real individual GitHub accounts and org teams that have no
+# relationship to this fork - leaving them in would have GitHub auto-request
+# review from real people who don't maintain this repo.
+#
+# Add your own username below if you want CODEOWNERS review routing:
+# * @<your-github-username>

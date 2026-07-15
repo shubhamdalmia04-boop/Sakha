@@ -1,0 +1,52 @@
+import Foundation
+
+// Stable identifier used for both the macOS LaunchAgent label and Nix-managed defaults suite.
+// nix-sakha writes app defaults into this suite to survive app bundle identifier churn.
+let launchdLabel = "ai.sakha.mac"
+let gatewayLaunchdLabel = "ai.sakha.gateway"
+let onboardingVersionKey = "sakha.onboardingVersion"
+let onboardingSeenKey = "sakha.onboardingSeen"
+let currentOnboardingVersion = 7
+let pauseDefaultsKey = "sakha.pauseEnabled"
+let iconAnimationsEnabledKey = "sakha.iconAnimationsEnabled"
+let swabbleEnabledKey = "sakha.swabbleEnabled"
+let swabbleTriggersKey = "sakha.swabbleTriggers"
+let voiceWakeTriggerChimeKey = "sakha.voiceWakeTriggerChime"
+let voiceWakeSendChimeKey = "sakha.voiceWakeSendChime"
+let showDockIconKey = "sakha.showDockIcon"
+let defaultVoiceWakeTriggers = ["sakha"]
+let voiceWakeMaxWords = 32
+let voiceWakeMaxWordLength = 64
+let voiceWakeMicKey = "sakha.voiceWakeMicID"
+let voiceWakeMicNameKey = "sakha.voiceWakeMicName"
+let voiceWakeLocaleKey = "sakha.voiceWakeLocaleID"
+let voiceWakeAdditionalLocalesKey = "sakha.voiceWakeAdditionalLocaleIDs"
+let voicePushToTalkEnabledKey = "sakha.voicePushToTalkEnabled"
+let voiceWakeTriggersTalkModeKey = "sakha.voiceWakeTriggersTalkMode"
+let talkEnabledKey = "sakha.talkEnabled"
+let talkPhaseSoundsEnabledKey = "sakha.talkPhaseSoundsEnabled"
+let talkShiftToStopEnabledKey = "sakha.talkShiftToStopEnabled"
+let iconOverrideKey = "sakha.iconOverride"
+let connectionModeKey = "sakha.connectionMode"
+let remoteTargetKey = "sakha.remoteTarget"
+let remoteIdentityKey = "sakha.remoteIdentity"
+let remoteProjectRootKey = "sakha.remoteProjectRoot"
+let remoteCliPathKey = "sakha.remoteCliPath"
+let canvasEnabledKey = "sakha.canvasEnabled"
+let cameraEnabledKey = "sakha.cameraEnabled"
+let systemRunPolicyKey = "sakha.systemRunPolicy"
+let systemRunAllowlistKey = "sakha.systemRunAllowlist"
+let systemRunEnabledKey = "sakha.systemRunEnabled"
+let locationModeKey = "sakha.locationMode"
+let locationPreciseKey = "sakha.locationPreciseEnabled"
+let peekabooBridgeEnabledKey = "sakha.peekabooBridgeEnabled"
+let deepLinkKeyKey = "sakha.deepLinkKey"
+let cliInstallPromptedVersionKey = "sakha.cliInstallPromptedVersion"
+let cliValidatedExecutableKey = "sakha.cliValidatedExecutable"
+let cliValidatedVersionKey = "sakha.cliValidatedVersion"
+let macNodeIdentityProfileKey = "sakha.macNodeIdentityProfile"
+let heartbeatsEnabledKey = "sakha.heartbeatsEnabled"
+let debugPaneEnabledKey = "sakha.debugPaneEnabled"
+let debugFileLogEnabledKey = "sakha.debug.fileLogEnabled"
+let appLogLevelKey = "sakha.debug.appLogLevel"
+let voiceWakeSupported: Bool = ProcessInfo.processInfo.operatingSystemVersion.majorVersion >= 26

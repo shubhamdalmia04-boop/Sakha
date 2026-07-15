@@ -1,0 +1,19 @@
+{
+  "id": "meeting-intel",
+  "activation": {
+    "onStartup": true,
+    "onCommands": ["meeting-intel"]
+  },
+  "commandAliases": [{ "name": "meeting-intel" }],
+  "contracts": {
+    "tools": ["remember_discussion", "query_discussions", "schedule_meeting_recap"]
+  },
+  "name": "Meeting Intelligence",
+  "description": "Structured discussion records (person/date/topic/conclusion) with recall via remember_discussion/query_discussions - foundation for future proactive meeting recap.",
+  "version": "2026.7.8",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  }
+}

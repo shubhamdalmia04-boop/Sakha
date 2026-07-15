@@ -1,0 +1,55 @@
+{
+  "name": "@sakha/raft",
+  "version": "2026.6.11",
+  "description": "Sakha Raft channel plugin for Raft CLI wake bridges.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sakha/sakha"
+  },
+  "type": "module",
+  "dependencies": {
+    "zod": "4.4.3"
+  },
+  "devDependencies": {
+    "@sakha/plugin-sdk": "workspace:*",
+    "sakha": "workspace:*"
+  },
+  "peerDependencies": {
+    "sakha": ">=2026.6.11"
+  },
+  "peerDependenciesMeta": {
+    "sakha": {
+      "optional": true
+    }
+  },
+  "sakha": {
+    "extensions": [
+      "./index.ts"
+    ],
+    "setupEntry": "./setup-entry.ts",
+    "install": {
+      "npmSpec": "@sakha/raft",
+      "defaultChoice": "npm",
+      "minHostVersion": ">=2026.6.8"
+    },
+    "compat": {
+      "pluginApi": ">=2026.6.11"
+    },
+    "build": {
+      "sakhaVersion": "2026.6.11"
+    },
+    "channel": {
+      "id": "raft",
+      "label": "Raft",
+      "selectionLabel": "Raft (CLI wake bridge)",
+      "docsPath": "/channels/raft",
+      "docsLabel": "raft",
+      "blurb": "Raft CLI wake bridge for human and agent collaboration.",
+      "order": 72
+    },
+    "release": {
+      "publishToSakhaHub": true,
+      "publishToNpm": true
+    }
+  }
+}

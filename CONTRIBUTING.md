@@ -9,7 +9,7 @@ not to this repo.
 ## If you found this and want to contribute
 
 - Small, focused bug fixes and doc corrections: open a PR against
-  `https://github.com/sakha/sakha` with a clear description of the problem
+  `https://github.com/shubhamdalmia04-boop/Sakha` with a clear description of the problem
   and the fix.
 - Larger features or architecture changes: open an issue first to discuss,
   since this fork is shaped around one person's specific setup and may not

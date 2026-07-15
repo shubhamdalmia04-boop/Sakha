@@ -29,7 +29,7 @@ Runtime: **Node 22.19+ or Node 24 (recommended)**. Package manager: **pnpm**
 supported).
 
 ```bash
-git clone https://github.com/sakha/sakha.git
+git clone https://github.com/shubhamdalmia04-boop/Sakha.git
 cd sakha
 pnpm install
 pnpm build

@@ -9,7 +9,7 @@ use.
 
 If you find a security issue specific to changes made in this fork (not in
 the underlying OpenClaw platform), open a private security advisory on this
-repository (`https://github.com/sakha/sakha/security/advisories/new`)
+repository (`https://github.com/shubhamdalmia04-boop/Sakha/security/advisories/new`)
 or contact the repo owner directly. Please include:
 
 - What you found and why it's security-relevant.

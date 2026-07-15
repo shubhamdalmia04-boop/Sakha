@@ -30,7 +30,7 @@ supported).
 
 ```bash
 git clone https://github.com/shubhamdalmia04-boop/Sakha.git
-cd sakha
+cd Sakha
 pnpm install
 pnpm build
 

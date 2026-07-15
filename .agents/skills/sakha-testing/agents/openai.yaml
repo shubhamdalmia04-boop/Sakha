@@ -1,0 +1,4 @@
+interface:
+  display_name: "Sakha Testing"
+  short_description: "Choose cheap, targeted Sakha validation"
+  default_prompt: "Use $sakha-testing to choose the cheapest safe test or CI verification path, inspect failures, and rerun only the relevant Sakha lane."

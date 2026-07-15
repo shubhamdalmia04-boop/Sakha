@@ -1,0 +1,10 @@
+{
+  "name": "@sakha/video-generation-core",
+  "version": "2026.6.11",
+  "private": true,
+  "description": "Sakha video generation runtime package",
+  "type": "module",
+  "devDependencies": {
+    "@sakha/plugin-sdk": "workspace:*"
+  }
+}

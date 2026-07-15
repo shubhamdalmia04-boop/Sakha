@@ -1,0 +1,20 @@
+{
+  "id": "photos-macos",
+  "activation": {
+    "onStartup": true
+  },
+  "enabledByDefaultOnPlatforms": ["darwin"],
+  "name": "macOS Photos Ingestion",
+  "description": "Caption recent photos from the local macOS Photos library with a local Ollama vision model, so they're searchable via memory_search. No network access - captioning never leaves this Mac.",
+  "version": "2026.6.11",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  },
+  "contracts": {
+    "tools": [
+      "ingest_photos"
+    ]
+  }
+}

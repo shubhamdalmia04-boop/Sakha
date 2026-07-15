@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: sakha
+    runtime: docker
+    plan: starter
+    healthCheckPath: /health
+    envVars:
+      - key: SAKHA_GATEWAY_PORT
+        value: "8080"
+      - key: SAKHA_STATE_DIR
+        value: /data/.sakha
+      - key: SAKHA_WORKSPACE_DIR
+        value: /data/workspace
+      - key: SAKHA_GATEWAY_TOKEN
+        generateValue: true
+    disk:
+      name: sakha-data
+      mountPath: /data
+      sizeGB: 1

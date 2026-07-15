@@ -1,0 +1,15 @@
+{
+  "name": "@sakha/microsoft-foundry",
+  "version": "2026.6.11",
+  "private": true,
+  "description": "Sakha Microsoft Foundry provider plugin",
+  "type": "module",
+  "devDependencies": {
+    "@sakha/plugin-sdk": "workspace:*"
+  },
+  "sakha": {
+    "extensions": [
+      "./index.ts"
+    ]
+  }
+}

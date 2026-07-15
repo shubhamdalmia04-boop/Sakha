@@ -1,0 +1,73 @@
+{
+  "name": "@sakha/whatsapp",
+  "version": "2026.6.11",
+  "description": "Sakha WhatsApp channel plugin for WhatsApp Web chats.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sakha/sakha"
+  },
+  "type": "module",
+  "dependencies": {
+    "audio-decode": "2.2.3",
+    "baileys": "7.0.0-rc13",
+    "typebox": "1.1.39"
+  },
+  "devDependencies": {
+    "@sakha/plugin-sdk": "workspace:*",
+    "sakha": "workspace:*"
+  },
+  "peerDependencies": {
+    "sakha": ">=2026.6.11"
+  },
+  "peerDependenciesMeta": {
+    "sakha": {
+      "optional": true
+    }
+  },
+  "sakha": {
+    "extensions": [
+      "./index.ts"
+    ],
+    "setupEntry": "./setup-entry.ts",
+    "setupFeatures": {
+      "legacyStateMigrations": true,
+      "legacySessionSurfaces": true
+    },
+    "channel": {
+      "id": "whatsapp",
+      "label": "WhatsApp",
+      "selectionLabel": "WhatsApp (QR link)",
+      "detailLabel": "WhatsApp Web",
+      "docsPath": "/channels/whatsapp",
+      "docsLabel": "whatsapp",
+      "blurb": "works with your own number; recommend a separate phone + eSIM.",
+      "systemImage": "message",
+      "persistedAuthState": {
+        "specifier": "./auth-presence",
+        "exportName": "hasAnyWhatsAppAuth"
+      },
+      "cliAddOptions": [
+        {
+          "flags": "--auth-dir <path>",
+          "description": "WhatsApp auth directory override"
+        }
+      ]
+    },
+    "install": {
+      "sakhahubSpec": "sakhahub:@sakha/whatsapp",
+      "npmSpec": "@sakha/whatsapp",
+      "defaultChoice": "sakhahub",
+      "minHostVersion": ">=2026.4.25"
+    },
+    "compat": {
+      "pluginApi": ">=2026.6.11"
+    },
+    "build": {
+      "sakhaVersion": "2026.6.11"
+    },
+    "release": {
+      "publishToSakhaHub": true,
+      "publishToNpm": true
+    }
+  }
+}

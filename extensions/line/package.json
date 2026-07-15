@@ -1,0 +1,59 @@
+{
+  "name": "@sakha/line",
+  "version": "2026.6.11",
+  "description": "Sakha LINE channel plugin for LINE Bot API chats.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sakha/sakha"
+  },
+  "type": "module",
+  "dependencies": {
+    "@line/bot-sdk": "11.0.1",
+    "zod": "4.4.3"
+  },
+  "devDependencies": {
+    "@sakha/plugin-sdk": "workspace:*",
+    "sakha": "workspace:*"
+  },
+  "peerDependencies": {
+    "sakha": ">=2026.6.11"
+  },
+  "peerDependenciesMeta": {
+    "sakha": {
+      "optional": true
+    }
+  },
+  "sakha": {
+    "extensions": [
+      "./index.ts"
+    ],
+    "setupEntry": "./setup-entry.ts",
+    "channel": {
+      "id": "line",
+      "label": "LINE",
+      "selectionLabel": "LINE (Messaging API)",
+      "detailLabel": "LINE Bot",
+      "docsPath": "/channels/line",
+      "docsLabel": "line",
+      "blurb": "LINE Messaging API webhook bot.",
+      "systemImage": "message",
+      "order": 75,
+      "quickstartAllowFrom": true
+    },
+    "install": {
+      "npmSpec": "@sakha/line",
+      "defaultChoice": "npm",
+      "minHostVersion": ">=2026.4.10"
+    },
+    "compat": {
+      "pluginApi": ">=2026.6.11"
+    },
+    "build": {
+      "sakhaVersion": "2026.6.11"
+    },
+    "release": {
+      "publishToSakhaHub": true,
+      "publishToNpm": true
+    }
+  }
+}

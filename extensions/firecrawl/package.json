@@ -1,0 +1,38 @@
+{
+  "name": "@sakha/firecrawl-plugin",
+  "version": "2026.6.11",
+  "description": "Sakha Firecrawl plugin.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sakha/sakha"
+  },
+  "type": "module",
+  "dependencies": {
+    "typebox": "1.1.39"
+  },
+  "devDependencies": {
+    "@sakha/plugin-sdk": "workspace:*"
+  },
+  "sakha": {
+    "extensions": [
+      "./index.ts"
+    ],
+    "install": {
+      "sakhahubSpec": "sakhahub:@sakha/firecrawl-plugin",
+      "npmSpec": "@sakha/firecrawl-plugin",
+      "defaultChoice": "npm",
+      "minHostVersion": ">=2026.6.8"
+    },
+    "compat": {
+      "pluginApi": ">=2026.6.11"
+    },
+    "build": {
+      "sakhaVersion": "2026.6.11",
+      "bundledDist": false
+    },
+    "release": {
+      "publishToSakhaHub": true,
+      "publishToNpm": true
+    }
+  }
+}

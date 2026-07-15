@@ -1,0 +1,51 @@
+{
+  "name": "@sakha/diffs",
+  "version": "2026.6.11",
+  "description": "Sakha read-only diff viewer plugin and file renderer for agents.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sakha/sakha"
+  },
+  "type": "module",
+  "dependencies": {
+    "@pierre/diffs": "1.2.4",
+    "@pierre/theme": "1.0.3",
+    "@shikijs/langs": "4.1.0",
+    "playwright-core": "1.60.0",
+    "typebox": "1.1.39",
+    "zod": "4.4.3"
+  },
+  "devDependencies": {
+    "@sakha/plugin-sdk": "workspace:*"
+  },
+  "sakha": {
+    "extensions": [
+      "./index.ts"
+    ],
+    "install": {
+      "npmSpec": "@sakha/diffs",
+      "localPath": "extensions/diffs",
+      "defaultChoice": "npm",
+      "minHostVersion": ">=2026.4.30"
+    },
+    "compat": {
+      "pluginApi": ">=2026.6.11"
+    },
+    "assetScripts": {
+      "build": "node ../../scripts/build-diffs-viewer-runtime.mjs curated"
+    },
+    "build": {
+      "sakhaVersion": "2026.6.11",
+      "staticAssets": [
+        {
+          "source": "./assets/viewer-runtime.js",
+          "output": "assets/viewer-runtime.js"
+        }
+      ]
+    },
+    "release": {
+      "publishToSakhaHub": true,
+      "publishToNpm": true
+    }
+  }
+}

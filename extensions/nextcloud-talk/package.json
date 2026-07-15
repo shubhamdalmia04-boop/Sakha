@@ -1,0 +1,60 @@
+{
+  "name": "@sakha/nextcloud-talk",
+  "version": "2026.6.11",
+  "description": "Sakha Nextcloud Talk channel plugin for conversations.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sakha/sakha"
+  },
+  "type": "module",
+  "devDependencies": {
+    "@sakha/plugin-sdk": "workspace:*",
+    "sakha": "workspace:*"
+  },
+  "peerDependencies": {
+    "sakha": ">=2026.6.11"
+  },
+  "peerDependenciesMeta": {
+    "sakha": {
+      "optional": true
+    }
+  },
+  "sakha": {
+    "extensions": [
+      "./index.ts"
+    ],
+    "setupEntry": "./setup-entry.ts",
+    "channel": {
+      "id": "nextcloud-talk",
+      "label": "Nextcloud Talk",
+      "selectionLabel": "Nextcloud Talk (self-hosted)",
+      "docsPath": "/channels/nextcloud-talk",
+      "docsLabel": "nextcloud-talk",
+      "blurb": "Self-hosted chat via Nextcloud Talk webhook bots.",
+      "aliases": [
+        "nc-talk",
+        "nc"
+      ],
+      "order": 65,
+      "quickstartAllowFrom": true
+    },
+    "install": {
+      "npmSpec": "@sakha/nextcloud-talk",
+      "defaultChoice": "npm",
+      "minHostVersion": ">=2026.4.10"
+    },
+    "compat": {
+      "pluginApi": ">=2026.6.11"
+    },
+    "build": {
+      "sakhaVersion": "2026.6.11"
+    },
+    "release": {
+      "publishToSakhaHub": true,
+      "publishToNpm": true
+    }
+  },
+  "dependencies": {
+    "zod": "4.4.3"
+  }
+}

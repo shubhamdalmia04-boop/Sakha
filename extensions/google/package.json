@@ -1,0 +1,19 @@
+{
+  "name": "@sakha/google-plugin",
+  "version": "2026.6.11",
+  "private": true,
+  "description": "Sakha Google plugin",
+  "type": "module",
+  "dependencies": {
+    "@google/genai": "2.7.0",
+    "google-auth-library": "10.6.2"
+  },
+  "devDependencies": {
+    "@sakha/plugin-sdk": "workspace:*"
+  },
+  "sakha": {
+    "extensions": [
+      "./index.ts"
+    ]
+  }
+}

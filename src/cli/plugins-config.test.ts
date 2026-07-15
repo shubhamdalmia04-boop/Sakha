@@ -1,0 +1,69 @@
+// Plugin config tests cover plugin config command parsing and output formatting.
+import { describe, expect, it } from "vitest";
+import type { SakhaConfig } from "../config/config.js";
+import { setPluginEnabledInConfig } from "./plugins-config.js";
+
+describe("setPluginEnabledInConfig", () => {
+  it("sets enabled flag for an existing plugin entry", () => {
+    const config = {
+      plugins: {
+        entries: {
+          alpha: { enabled: false, custom: "x" },
+        },
+      },
+    } as SakhaConfig;
+
+    const next = setPluginEnabledInConfig(config, "alpha", true);
+
+    expect(next.plugins?.entries?.alpha).toEqual({
+      enabled: true,
+      custom: "x",
+    });
+  });
+
+  it("creates a plugin entry when it does not exist", () => {
+    const config = {} as SakhaConfig;
+
+    const next = setPluginEnabledInConfig(config, "beta", false);
+
+    expect(next.plugins?.entries?.beta).toEqual({
+      enabled: false,
+    });
+  });
+
+  it("keeps built-in channel and plugin entry flags in sync", () => {
+    const config = {
+      channels: {
+        telegram: {
+          enabled: true,
+          dmPolicy: "open",
+        },
+      },
+      plugins: {
+        entries: {
+          telegram: {
+            enabled: true,
+          },
+        },
+      },
+    } as SakhaConfig;
+
+    const disabled = setPluginEnabledInConfig(config, "telegram", false);
+    expect(disabled.channels?.telegram).toEqual({
+      enabled: false,
+      dmPolicy: "open",
+    });
+    expect(disabled.plugins?.entries?.telegram).toEqual({
+      enabled: false,
+    });
+
+    const reenabled = setPluginEnabledInConfig(disabled, "telegram", true);
+    expect(reenabled.channels?.telegram).toEqual({
+      enabled: true,
+      dmPolicy: "open",
+    });
+    expect(reenabled.plugins?.entries?.telegram).toEqual({
+      enabled: true,
+    });
+  });
+});

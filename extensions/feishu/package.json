@@ -1,0 +1,64 @@
+{
+  "name": "@sakha/feishu",
+  "version": "2026.6.11",
+  "description": "Sakha Feishu/Lark channel plugin for chats and workplace tools (community maintained by @m1heng).",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sakha/sakha"
+  },
+  "type": "module",
+  "dependencies": {
+    "@larksuiteoapi/node-sdk": "1.66.0",
+    "typebox": "1.1.39",
+    "zod": "4.4.3"
+  },
+  "devDependencies": {
+    "@sakha/plugin-sdk": "workspace:*",
+    "sakha": "workspace:*"
+  },
+  "peerDependencies": {
+    "sakha": ">=2026.6.11"
+  },
+  "peerDependenciesMeta": {
+    "sakha": {
+      "optional": true
+    }
+  },
+  "sakha": {
+    "extensions": [
+      "./index.ts"
+    ],
+    "setupEntry": "./setup-entry.ts",
+    "setupFeatures": {
+      "legacyStateMigrations": true
+    },
+    "channel": {
+      "id": "feishu",
+      "label": "Feishu",
+      "selectionLabel": "Feishu/Lark (飞书)",
+      "docsPath": "/channels/feishu",
+      "docsLabel": "feishu",
+      "blurb": "飞书/Lark enterprise messaging with doc/wiki/drive tools.",
+      "aliases": [
+        "lark"
+      ],
+      "order": 35,
+      "quickstartAllowFrom": true
+    },
+    "install": {
+      "npmSpec": "@sakha/feishu",
+      "defaultChoice": "npm",
+      "minHostVersion": ">=2026.5.29"
+    },
+    "compat": {
+      "pluginApi": ">=2026.6.11"
+    },
+    "build": {
+      "sakhaVersion": "2026.6.11"
+    },
+    "release": {
+      "publishToSakhaHub": true,
+      "publishToNpm": true
+    }
+  }
+}

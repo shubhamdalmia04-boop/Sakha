@@ -1,0 +1,59 @@
+{
+  "name": "@sakha/mattermost",
+  "version": "2026.6.11",
+  "description": "Sakha Mattermost channel plugin",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sakha/sakha"
+  },
+  "type": "module",
+  "dependencies": {
+    "ws": "8.21.0",
+    "zod": "4.4.3"
+  },
+  "devDependencies": {
+    "@sakha/plugin-sdk": "workspace:*",
+    "sakha": "workspace:*"
+  },
+  "peerDependencies": {
+    "sakha": ">=2026.6.11"
+  },
+  "peerDependenciesMeta": {
+    "sakha": {
+      "optional": true
+    }
+  },
+  "sakha": {
+    "extensions": [
+      "./index.ts"
+    ],
+    "setupEntry": "./setup-entry.ts",
+    "channel": {
+      "id": "mattermost",
+      "label": "Mattermost",
+      "selectionLabel": "Mattermost (plugin)",
+      "docsPath": "/channels/mattermost",
+      "docsLabel": "mattermost",
+      "blurb": "self-hosted Slack-style chat; install the plugin to enable.",
+      "order": 65
+    },
+    "install": {
+      "sakhahubSpec": "sakhahub:@sakha/mattermost",
+      "npmSpec": "@sakha/mattermost",
+      "defaultChoice": "npm",
+      "minHostVersion": ">=2026.6.9",
+      "allowInvalidConfigRecovery": true
+    },
+    "compat": {
+      "pluginApi": ">=2026.6.11"
+    },
+    "build": {
+      "sakhaVersion": "2026.6.11",
+      "bundledDist": false
+    },
+    "release": {
+      "publishToSakhaHub": true,
+      "publishToNpm": true
+    }
+  }
+}

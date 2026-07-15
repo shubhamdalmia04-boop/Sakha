@@ -1,0 +1,71 @@
+{
+  "name": "@sakha/clickclack",
+  "version": "2026.6.11",
+  "description": "Sakha ClickClack channel plugin",
+  "type": "module",
+  "exports": {
+    ".": "./dist/index.js",
+    "./api.js": "./dist/api.js",
+    "./runtime-api.js": "./dist/runtime-api.js"
+  },
+  "dependencies": {
+    "ws": "8.21.0",
+    "zod": "4.4.3"
+  },
+  "devDependencies": {
+    "@sakha/plugin-sdk": "workspace:*",
+    "sakha": "workspace:*"
+  },
+  "peerDependencies": {
+    "sakha": ">=2026.6.11"
+  },
+  "peerDependenciesMeta": {
+    "sakha": {
+      "optional": true
+    }
+  },
+  "sakha": {
+    "extensions": [
+      "./index.ts"
+    ],
+    "channel": {
+      "id": "clickclack",
+      "label": "ClickClack",
+      "selectionLabel": "ClickClack",
+      "detailLabel": "ClickClack Bot",
+      "docsPath": "/channels/clickclack",
+      "docsLabel": "clickclack",
+      "blurb": "self-hosted chat via first-class ClickClack bot tokens.",
+      "systemImage": "bubble.left.and.bubble.right",
+      "markdownCapable": true,
+      "preferSessionLookupForAnnounceTarget": true,
+      "order": 85,
+      "commands": {
+        "nativeCommandsAutoEnabled": false,
+        "nativeSkillsAutoEnabled": false
+      }
+    },
+    "install": {
+      "sakhahubSpec": "sakhahub:@sakha/clickclack",
+      "npmSpec": "@sakha/clickclack",
+      "defaultChoice": "npm",
+      "minHostVersion": ">=2026.6.9",
+      "allowInvalidConfigRecovery": true
+    },
+    "compat": {
+      "pluginApi": ">=2026.6.11"
+    },
+    "build": {
+      "sakhaVersion": "2026.6.11",
+      "bundledDist": false
+    },
+    "release": {
+      "publishToSakhaHub": true,
+      "publishToNpm": true
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sakha/sakha"
+  }
+}

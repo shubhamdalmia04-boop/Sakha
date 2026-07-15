@@ -1,0 +1,19 @@
+{
+  "name": "@sakha/jarvis-policy-plugin",
+  "version": "2026.6.11",
+  "private": true,
+  "description": "Jarvis Phase 2 policy engine: per-agent tool-call/subagent-spawn enforcement and append-only audit log.",
+  "type": "module",
+  "dependencies": {
+    "typebox": "1.1.39"
+  },
+  "devDependencies": {
+    "@sakha/plugin-sdk": "workspace:*",
+    "sakha": "workspace:*"
+  },
+  "sakha": {
+    "extensions": [
+      "./index.ts"
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "name": "@sakha/qa-matrix",
+  "version": "2026.6.11",
+  "private": true,
+  "description": "Sakha Matrix QA runner plugin",
+  "type": "module",
+  "dependencies": {
+    "undici": "8.5.0"
+  },
+  "devDependencies": {
+    "@sakha/matrix": "workspace:*",
+    "@sakha/plugin-sdk": "workspace:*",
+    "sakha": "workspace:*"
+  },
+  "peerDependencies": {
+    "sakha": ">=2026.6.11"
+  },
+  "peerDependenciesMeta": {
+    "sakha": {
+      "optional": true
+    }
+  },
+  "sakha": {
+    "extensions": [
+      "./index.ts"
+    ],
+    "compat": {
+      "pluginApi": ">=2026.6.11"
+    }
+  }
+}

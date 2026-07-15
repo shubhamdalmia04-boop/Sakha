@@ -1,0 +1,20 @@
+{
+  "name": "@sakha/pixverse-provider",
+  "version": "2026.6.11",
+  "lockfileVersion": 3,
+  "requires": true,
+  "packages": {
+    "": {
+      "name": "@sakha/pixverse-provider",
+      "version": "2026.6.11",
+      "peerDependencies": {
+        "sakha": ">=2026.6.11"
+      },
+      "peerDependenciesMeta": {
+        "sakha": {
+          "optional": true
+        }
+      }
+    }
+  }
+}

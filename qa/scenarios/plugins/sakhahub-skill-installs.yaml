@@ -1,0 +1,22 @@
+title: SakhaHub skill install evidence
+
+scenario:
+  id: sakhahub-skill-installs
+  surface: sakhahub-and-external-plugin-distribution
+  category: sakhahub-and-external-plugin-distribution.plugin-lifecycle-and-health
+  coverage:
+    primary:
+      - sakhahub.skill-installs
+  objective: Link SakhaHub-backed skill install e2e coverage to SakhaHub maturity accounting.
+  successCriteria:
+    - The CLI resolves a SakhaHub skill install descriptor.
+    - The GitHub-backed skill archive is downloaded and installed into the state directory.
+    - Install telemetry reports the installed skill slug and version.
+  docsRefs:
+    - docs/help/testing.md
+  codeRefs:
+    - src/cli/skills-cli.sakhahub-install.e2e.test.ts
+  execution:
+    kind: vitest
+    path: src/cli/skills-cli.sakhahub-install.e2e.test.ts
+    summary: Vitest e2e coverage for SakhaHub-backed skill installs.

@@ -1,0 +1,15 @@
+{
+  "id": "sakha-memory",
+  "enabledByDefault": true,
+  "activation": {
+    "onStartup": true
+  },
+  "name": "Sakha Memory Ingestion",
+  "description": "Logs channel conversations (starting with WhatsApp) as structured daily Markdown notes under ~/.sakha/memory-ingest, indexed via memorySearch.extraPaths (jarvis-spec.md Phase 9).",
+  "version": "2026.6.11",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  }
+}

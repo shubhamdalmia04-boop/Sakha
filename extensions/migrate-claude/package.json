@@ -1,0 +1,24 @@
+{
+  "name": "@sakha/migrate-claude",
+  "version": "2026.6.11",
+  "private": true,
+  "description": "Claude to Sakha migration provider",
+  "type": "module",
+  "devDependencies": {
+    "@sakha/plugin-sdk": "workspace:*",
+    "sakha": "workspace:*"
+  },
+  "peerDependencies": {
+    "sakha": ">=2026.6.11"
+  },
+  "peerDependenciesMeta": {
+    "sakha": {
+      "optional": true
+    }
+  },
+  "sakha": {
+    "extensions": [
+      "./index.ts"
+    ]
+  }
+}

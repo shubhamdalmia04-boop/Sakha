@@ -1,0 +1,40 @@
+{
+  "name": "@sakha/memory-lancedb",
+  "version": "2026.6.11",
+  "description": "Sakha LanceDB-backed long-term memory plugin with auto-recall, auto-capture, and vector search.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sakha/sakha"
+  },
+  "type": "module",
+  "dependencies": {
+    "@lancedb/lancedb": "0.30.0",
+    "apache-arrow": "18.1.0",
+    "openai": "6.39.1",
+    "typebox": "1.1.39"
+  },
+  "devDependencies": {
+    "@sakha/plugin-sdk": "workspace:*"
+  },
+  "sakha": {
+    "extensions": [
+      "./index.ts"
+    ],
+    "install": {
+      "npmSpec": "@sakha/memory-lancedb",
+      "defaultChoice": "npm",
+      "minHostVersion": ">=2026.5.31"
+    },
+    "compat": {
+      "pluginApi": ">=2026.6.11"
+    },
+    "build": {
+      "sakhaVersion": "2026.6.11"
+    },
+    "release": {
+      "bundleRuntimeDependencies": false,
+      "publishToSakhaHub": true,
+      "publishToNpm": true
+    }
+  }
+}

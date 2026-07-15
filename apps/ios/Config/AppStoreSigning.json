@@ -1,0 +1,47 @@
+{
+  "teamId": "FWJYW4S8P8",
+  "signingRepo": "git@github.com:sakha/apps-signing.git",
+  "signingBranch": "main",
+  "profileType": "appstore",
+  "appGroupId": "group.ai.sakhafoundation.app.shared",
+  "targets": [
+    {
+      "target": "Sakha",
+      "displayName": "Sakha",
+      "bundleId": "ai.sakhafoundation.app",
+      "platform": "IOS",
+      "profileKey": "SAKHA_APP_PROFILE",
+      "profileName": "Sakha App Store ai.sakhafoundation.app",
+      "capabilities": ["PUSH_NOTIFICATIONS", "APP_GROUPS", "APP_ATTEST"],
+      "appGroups": ["group.ai.sakhafoundation.app.shared"]
+    },
+    {
+      "target": "SakhaShareExtension",
+      "displayName": "Sakha Share",
+      "bundleId": "ai.sakhafoundation.app.share",
+      "platform": "IOS",
+      "profileKey": "SAKHA_SHARE_PROFILE",
+      "profileName": "Sakha App Store ai.sakhafoundation.app.share",
+      "capabilities": ["APP_GROUPS"],
+      "appGroups": ["group.ai.sakhafoundation.app.shared"]
+    },
+    {
+      "target": "SakhaActivityWidget",
+      "displayName": "Sakha Activity Widget",
+      "bundleId": "ai.sakhafoundation.app.activitywidget",
+      "platform": "IOS",
+      "profileKey": "SAKHA_ACTIVITY_WIDGET_PROFILE",
+      "profileName": "Sakha App Store ai.sakhafoundation.app.activitywidget",
+      "capabilities": []
+    },
+    {
+      "target": "SakhaWatchApp",
+      "displayName": "Sakha Watch App",
+      "bundleId": "ai.sakhafoundation.app.watchkitapp",
+      "platform": "IOS",
+      "profileKey": "SAKHA_WATCH_APP_PROFILE",
+      "profileName": "Sakha App Store ai.sakhafoundation.app.watchkitapp",
+      "capabilities": []
+    }
+  ]
+}

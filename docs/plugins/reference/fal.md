@@ -1,0 +1,23 @@
+---
+summary: "Adds fal model provider support to Sakha."
+read_when:
+  - You are installing, configuring, or auditing the fal plugin
+title: "fal plugin"
+---
+
+# fal plugin
+
+Adds fal model provider support to Sakha.
+
+## Distribution
+
+- Package: `@sakha/fal-provider`
+- Install route: included in Sakha
+
+## Surface
+
+providers: fal; contracts: imageGenerationProviders, musicGenerationProviders, videoGenerationProviders
+
+## Related docs
+
+- [fal](/providers/fal)

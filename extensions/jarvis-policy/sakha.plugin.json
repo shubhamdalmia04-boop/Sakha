@@ -1,0 +1,20 @@
+{
+  "id": "jarvis-policy",
+  "enabledByDefault": true,
+  "activation": {
+    "onStartup": true,
+    "onCommands": ["jarvis-policy"]
+  },
+  "commandAliases": [{ "name": "jarvis-policy" }],
+  "contracts": {
+    "tools": ["propose_agent", "daily_digest"]
+  },
+  "name": "Jarvis Policy Engine",
+  "description": "Per-agent tool-call and subagent-spawn policy enforcement, an append-only audit log, and master lockdown control. New layer, not in stock Sakha (jarvis-spec.md Phase 2 and Phase 5).",
+  "version": "2026.6.11",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "@sakha/llm-task",
+  "version": "2026.6.11",
+  "private": true,
+  "description": "Sakha JSON-only LLM task plugin",
+  "type": "module",
+  "dependencies": {
+    "typebox": "1.1.39"
+  },
+  "devDependencies": {
+    "@sakha/plugin-sdk": "workspace:*"
+  },
+  "sakha": {
+    "extensions": [
+      "./index.ts"
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "@sakha/web-readability-plugin",
+  "version": "2026.6.11",
+  "private": true,
+  "description": "Sakha local Readability web extraction plugin",
+  "type": "module",
+  "dependencies": {
+    "@mozilla/readability": "0.6.0",
+    "linkedom": "0.18.12"
+  },
+  "devDependencies": {
+    "@sakha/plugin-sdk": "workspace:*"
+  },
+  "sakha": {
+    "extensions": [
+      "./index.ts"
+    ]
+  }
+}

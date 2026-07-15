@@ -1,0 +1,23 @@
+{
+  "id": "windows-ingest",
+  "activation": {
+    "onStartup": true
+  },
+  "enabledByDefaultOnPlatforms": ["win32"],
+  "name": "Windows Local Ingestion",
+  "description": "Ingest mail (via Outlook COM), photos, and video from local folders into the shared memory-ingest store, so they become searchable via memory_search. No network access beyond local Ollama for captioning.",
+  "version": "2026.6.11",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  },
+  "contracts": {
+    "tools": [
+      "ingest_mail",
+      "mail_send",
+      "ingest_photos",
+      "ingest_video"
+    ]
+  }
+}

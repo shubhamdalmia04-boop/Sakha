@@ -1,0 +1,15 @@
+{
+  "name": "@sakha/openrouter-provider",
+  "version": "2026.6.11",
+  "private": true,
+  "description": "Sakha OpenRouter provider plugin",
+  "type": "module",
+  "devDependencies": {
+    "@sakha/plugin-sdk": "workspace:*"
+  },
+  "sakha": {
+    "extensions": [
+      "./index.ts"
+    ]
+  }
+}

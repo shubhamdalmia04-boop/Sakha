@@ -1,0 +1,39 @@
+{
+  "id": "whisper-local",
+  "activation": {
+    "onStartup": false
+  },
+  "enabledByDefault": true,
+  "name": "Local Whisper Realtime Transcription",
+  "description": "Local-only realtime speech-to-text via whisper.cpp. No cloud fallback (jarvis-spec.md Phase 4).",
+  "version": "2026.6.11",
+  "contracts": {
+    "realtimeTranscriptionProviders": ["whisper-local"]
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "binaryPath": {
+        "type": "string",
+        "description": "Path to the whisper-cli binary."
+      },
+      "modelPath": {
+        "type": "string",
+        "description": "Path to a ggml whisper model (.bin)."
+      },
+      "sampleRate": {
+        "type": "number",
+        "description": "Input audio sample rate in Hz. Defaults to 16000."
+      },
+      "chunkIntervalMs": {
+        "type": "number",
+        "description": "How often to re-run transcription over buffered audio. Defaults to 2500."
+      },
+      "maxBufferMs": {
+        "type": "number",
+        "description": "Maximum audio window kept for transcription, oldest audio is dropped beyond this. Defaults to 30000."
+      }
+    }
+  }
+}

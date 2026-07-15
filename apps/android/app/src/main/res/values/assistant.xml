@@ -1,0 +1,7 @@
+<resources>
+    <string-array name="ask_sakha_query_patterns">
+        <item>ask Sakha $prompt</item>
+        <item>tell Sakha to $prompt</item>
+        <item>open Sakha and ask $prompt</item>
+    </string-array>
+</resources>

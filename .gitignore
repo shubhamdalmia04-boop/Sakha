@@ -7,6 +7,7 @@ docker-compose.sandbox.yml
 dist
 dist-runtime/
 dist-sea/
+dist-installer/
 pnpm-lock.yaml
 bun.lock
 bun.lockb

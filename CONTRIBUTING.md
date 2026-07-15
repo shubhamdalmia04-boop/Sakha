@@ -9,8 +9,8 @@ not to this repo.
 ## If you found this and want to contribute
 
 - Small, focused bug fixes and doc corrections: open a PR against
-  `https://github.com/<your-github-username>/sakha` with a clear description
-  of the problem and the fix.
+  `https://github.com/sakha/sakha` with a clear description of the problem
+  and the fix.
 - Larger features or architecture changes: open an issue first to discuss,
   since this fork is shaped around one person's specific setup and may not
   take the same direction as a general-purpose product.

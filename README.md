@@ -9,9 +9,6 @@ Two optional features (live meeting translation, Realtime Talk voice mode) use O
 because no local model is fast enough for real-time use on typical hardware — see
 [SETUP-GUIDE.md](SETUP-GUIDE.md) for details. Everything else is fully local.
 
-> **Before you push this to GitHub**, replace every `<your-github-username>`
-> placeholder below with your real repo path, and read [Attribution](#attribution).
-
 ## Status
 
 This is an actively-developed personal project, not a polished product. It has
@@ -32,7 +29,7 @@ Runtime: **Node 22.19+ or Node 24 (recommended)**. Package manager: **pnpm**
 supported).
 
 ```bash
-git clone https://github.com/<your-github-username>/sakha.git
+git clone https://github.com/sakha/sakha.git
 cd sakha
 pnpm install
 pnpm build
@@ -51,14 +48,23 @@ You'll also need, running locally, before onboarding:
 
 ## Windows setup
 
-There are two Windows-specific docs, for two different purposes:
+There are three Windows-specific resources, for three different purposes:
 
+- **[scripts/windows-installer](scripts/windows-installer)** — builds
+  `Sakha-Setup.exe`, a real, standalone Windows installer (wizard: pick a
+  folder, extract, optionally run first-time setup). Build it yourself with
+  `scripts/windows-installer/build-installer.sh` (runs on macOS/Linux, needs
+  Docker). Compiles cleanly and produces a valid signed-format PE executable,
+  but has **not been run on real Windows hardware** — see that folder's
+  README for exactly what's verified vs. not.
 - **[scripts/windows-quickstart.ps1](scripts/windows-quickstart.ps1)** —
-  a bootstrap script that installs Node/Ollama/Docker and builds the project.
-  **Unverified on real Windows hardware** — written and unit-tested for its
-  pure logic (version parsing, generated launcher script), but the actual
-  `winget install` calls and end-to-end flow have not been run on a real
-  Windows machine. Report exact error text if something fails.
+  the bootstrap script the installer runs on Finish; also runnable by hand
+  if you'd rather skip the installer and just `git clone` + run a script.
+  installs Node/Ollama/Docker and builds the project. **Unverified on real
+  Windows hardware** — written and unit-tested for its pure logic (version
+  parsing, generated launcher script), but the actual `winget install` calls
+  and end-to-end flow have not been run on a real Windows machine. Report
+  exact error text if something fails.
 - **[WINDOWS-SETUP.md](WINDOWS-SETUP.md)** — a deeper runbook for validating
   the Windows-specific plugins (Outlook calendar/mail integration via COM
   automation, photo/video ingestion), for once the base install is working.

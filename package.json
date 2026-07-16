@@ -3,15 +3,15 @@
   "version": "2026.6.11",
   "description": "Multi-channel AI gateway with extensible messaging integrations",
   "keywords": [],
-  "homepage": "https://github.com/sakha/sakha#readme",
+  "homepage": "https://github.com/shubhamdalmia04-boop/Sakha#readme",
   "bugs": {
-    "url": "https://github.com/sakha/sakha/issues"
+    "url": "https://github.com/shubhamdalmia04-boop/Sakha/issues"
   },
   "license": "MIT",
   "author": "",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/sakha/sakha.git"
+    "url": "git+https://github.com/shubhamdalmia04-boop/Sakha.git"
   },
   "bin": {
     "sakha": "sakha.mjs"

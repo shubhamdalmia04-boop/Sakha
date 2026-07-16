@@ -4,7 +4,7 @@
   "description": "Sakha voice-call plugin for Twilio, Telnyx, and Plivo phone calls.",
   "repository": {
     "type": "git",
-    "url": "https://github.com/sakha/sakha"
+    "url": "https://github.com/shubhamdalmia04-boop/Sakha"
   },
   "type": "module",
   "dependencies": {

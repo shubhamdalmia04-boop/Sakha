@@ -4,7 +4,7 @@
   "description": "Sakha Codex app-server harness and model provider plugin with a Codex-managed GPT catalog.",
   "repository": {
     "type": "git",
-    "url": "https://github.com/sakha/sakha"
+    "url": "https://github.com/shubhamdalmia04-boop/Sakha"
   },
   "type": "module",
   "dependencies": {

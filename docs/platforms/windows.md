@@ -26,13 +26,13 @@ most Linux-compatible Gateway runtime.
 Windows Hub is the native WinUI companion app for Windows 10 20H2+ and Windows 11. It installs without administrator privileges and is published with signed
 x64 and ARM64 installers on Sakha releases.
 
-Download the latest stable installer from the [Sakha releases page](https://github.com/sakha/sakha/releases):
+Download the latest stable installer from the [Sakha releases page](https://github.com/shubhamdalmia04-boop/Sakha/releases):
 
-- [SakhaCompanion-Setup-x64.exe](https://github.com/sakha/sakha/releases/download/v2026.6.5/SakhaCompanion-Setup-x64.exe)
-- [SakhaCompanion-Setup-arm64.exe](https://github.com/sakha/sakha/releases/download/v2026.6.5/SakhaCompanion-Setup-arm64.exe)
-- [Checksums](https://github.com/sakha/sakha/releases/download/v2026.6.5/SakhaCompanion-SHA256SUMS.txt)
+- [SakhaCompanion-Setup-x64.exe](https://github.com/shubhamdalmia04-boop/Sakha/releases/download/v2026.6.5/SakhaCompanion-Setup-x64.exe)
+- [SakhaCompanion-Setup-arm64.exe](https://github.com/shubhamdalmia04-boop/Sakha/releases/download/v2026.6.5/SakhaCompanion-Setup-arm64.exe)
+- [Checksums](https://github.com/shubhamdalmia04-boop/Sakha/releases/download/v2026.6.5/SakhaCompanion-SHA256SUMS.txt)
 
-If a download link above returns a 404, visit the [releases page](https://github.com/sakha/sakha/releases) and look for the `SakhaCompanion-Setup-*` assets on the latest release.
+If a download link above returns a 404, visit the [releases page](https://github.com/shubhamdalmia04-boop/Sakha/releases) and look for the `SakhaCompanion-Setup-*` assets on the latest release.
 
 After install, launch **Sakha Companion** from the Start menu or the system
 tray. The installer also adds shortcuts for Gateway Setup, Chat, Settings,

@@ -105,7 +105,7 @@ Source: https://github.com/vercel-labs/agent-skills/blob/main/AGENTS.md
 Source: https://contributing.md/how-to-build-contributing-md/
 Source: https://blog.codacy.com/best-practices-to-manage-an-open-source-project
 Source: https://mozillascience.github.io/working-open-workshop/contributing/
-Source: https://github.com/sakha/sakha/blob/main/CONTRIBUTING.md
+Source: https://github.com/shubhamdalmia04-boop/Sakha/blob/main/CONTRIBUTING.md
 
 1. Keep root `CONTRIBUTING.md` focused on setup, issue flow, PR flow, testing, and review gates.
 2. Use issue/PR template links instead of embedding every process detail inline.
@@ -115,9 +115,9 @@ Source: https://github.com/sakha/sakha/blob/main/CONTRIBUTING.md
 
 ## Example repos to emulate
 
-Source: https://github.com/sakha/sakha/blob/main/AGENTS.md
-Source: https://github.com/sakha/sakha/blob/main/CONTRIBUTING.md
-Source: https://github.com/sakha/sakha/blob/main/VISION.md
+Source: https://github.com/shubhamdalmia04-boop/Sakha/blob/main/AGENTS.md
+Source: https://github.com/shubhamdalmia04-boop/Sakha/blob/main/CONTRIBUTING.md
+Source: https://github.com/shubhamdalmia04-boop/Sakha/blob/main/VISION.md
 Source: https://github.com/openai/codex/blob/main/AGENTS.md
 Source: https://github.com/processing/p5.js/blob/main/AGENTS.md
 Source: https://github.com/vercel-labs/agent-skills/blob/main/AGENTS.md

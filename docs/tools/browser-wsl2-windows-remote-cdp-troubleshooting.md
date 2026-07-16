@@ -7,7 +7,7 @@ read_when:
 title: "WSL2 + Windows + remote Chrome CDP troubleshooting"
 ---
 
-In the common split-host setup, Sakha Gateway runs inside WSL2, Chrome runs on Windows, and browser control must cross the WSL2 and Windows boundary. The layered failure pattern from [issue #39369](https://github.com/sakha/sakha/issues/39369) means several independent problems can show up at once, which makes the wrong layer look broken first.
+In the common split-host setup, Sakha Gateway runs inside WSL2, Chrome runs on Windows, and browser control must cross the WSL2 and Windows boundary. The layered failure pattern from [issue #39369](https://github.com/shubhamdalmia04-boop/Sakha/issues/39369) means several independent problems can show up at once, which makes the wrong layer look broken first.
 
 ## Choose the right browser mode first
 

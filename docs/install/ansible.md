@@ -7,11 +7,16 @@ read_when:
 title: "Ansible"
 ---
 
-Deploy Sakha to production servers with **[sakha-ansible](https://github.com/sakha/sakha-ansible)** -- an automated installer with security-first architecture.
+<Warning>
+This page describes upstream OpenClaw's companion `openclaw-ansible` automation
+repo, carried over during the fork. **No `sakha-ansible` repo exists for this
+personal fork** -- the URLs below (`github.com/sakha/sakha-ansible`) will 404.
+If you want this deployment method, you'd need to fork upstream's
+`openclaw-ansible` yourself and adapt it, or deploy manually using
+[Docker](/install/docker) or the other install guides in this section.
+</Warning>
 
-<Info>
-The [sakha-ansible](https://github.com/sakha/sakha-ansible) repo is the source of truth for Ansible deployment. This page is a quick overview.
-</Info>
+Deploy Sakha to production servers with **sakha-ansible** -- an automated installer with security-first architecture (see the warning above).
 
 ## Prerequisites
 

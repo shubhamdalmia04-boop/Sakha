@@ -1,10 +1,10 @@
-# OpenClaw gateway — Podman Quadlet (rootless)
+# Sakha gateway — Podman Quadlet (rootless)
 # Installed by scripts/podman/setup.sh into the current user's ~/.config/containers/systemd/
-# {{OPENCLAW_HOME}}, {{OPENCLAW_CONFIG_DIR}}, {{OPENCLAW_WORKSPACE_DIR}},
+# {{SAKHA_HOME}}, {{SAKHA_CONFIG_DIR}}, {{SAKHA_WORKSPACE_DIR}},
 # {{IMAGE_NAME}}, and {{CONTAINER_NAME}} are replaced at install time.
 
 [Unit]
-Description=OpenClaw gateway (rootless Podman)
+Description=Sakha gateway (rootless Podman)
 
 [Container]
 Image={{IMAGE_NAME}}
@@ -12,13 +12,13 @@ ContainerName={{CONTAINER_NAME}}
 UserNS=keep-id
 # Keep container UID/GID aligned with the invoking user so mounted config is readable.
 User=%U:%G
-Volume={{OPENCLAW_CONFIG_DIR}}:/home/node/.openclaw:Z
-Volume={{OPENCLAW_WORKSPACE_DIR}}:/home/node/.openclaw/workspace:Z
-EnvironmentFile={{OPENCLAW_CONFIG_DIR}}/.env
+Volume={{SAKHA_CONFIG_DIR}}:/home/node/.sakha:Z
+Volume={{SAKHA_WORKSPACE_DIR}}:/home/node/.sakha/workspace:Z
+EnvironmentFile={{SAKHA_CONFIG_DIR}}/.env
 Environment=HOME=/home/node
 Environment=TERM=xterm-256color
-Environment=NPM_CONFIG_CACHE=/home/node/.openclaw/.npm
-Environment=OPENCLAW_NO_RESPAWN=1
+Environment=NPM_CONFIG_CACHE=/home/node/.sakha/.npm
+Environment=SAKHA_NO_RESPAWN=1
 PublishPort=127.0.0.1:18789:18789
 PublishPort=127.0.0.1:18790:18790
 Pull=never

@@ -15,8 +15,15 @@ If you only need the CLI and Gateway, start with [Getting started](/start/gettin
 
 ## Download
 
-Download macOS app builds from the
-[Sakha GitHub releases](https://github.com/sakha/sakha/releases).
+<Note>
+This personal fork has not published any GitHub releases yet (no Apple
+Developer Program signing identity is set up - see
+[macOS signing](/platforms/mac/signing)). Build from source with
+[macOS dev setup](/platforms/mac/dev-setup) for now.
+</Note>
+
+Once releases exist, download macOS app builds from the
+[Sakha GitHub releases](https://github.com/shubhamdalmia04-boop/Sakha/releases).
 When a release includes macOS app assets, look for:
 
 - `Sakha-<version>.dmg` (preferred)

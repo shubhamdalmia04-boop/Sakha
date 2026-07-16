@@ -380,7 +380,7 @@ Default Docker image: `sakha-sandbox:bookworm-slim`
 <Note>
 **Source checkout vs npm install**
 
-The `scripts/sandbox-setup.sh`, `scripts/sandbox-common-setup.sh`, and `scripts/sandbox-browser-setup.sh` helper scripts are only available when running from a [source checkout](https://github.com/sakha/sakha). They are not included in the npm package.
+The `scripts/sandbox-setup.sh`, `scripts/sandbox-common-setup.sh`, and `scripts/sandbox-browser-setup.sh` helper scripts are only available when running from a [source checkout](https://github.com/shubhamdalmia04-boop/Sakha). They are not included in the npm package.
 
 If you installed Sakha via `npm install -g sakha`, use the inline `docker build` commands shown below instead.
 </Note>
@@ -423,7 +423,7 @@ If you installed Sakha via `npm install -g sakha`, use the inline `docker build`
     scripts/sandbox-common-setup.sh
     ```
 
-    From an npm install, build the default image first (see above), then build the common image on top using the [`scripts/docker/sandbox/Dockerfile.common`](https://github.com/sakha/sakha/blob/main/scripts/docker/sandbox/Dockerfile.common) from the repository.
+    From an npm install, build the default image first (see above), then build the common image on top using the [`scripts/docker/sandbox/Dockerfile.common`](https://github.com/shubhamdalmia04-boop/Sakha/blob/main/scripts/docker/sandbox/Dockerfile.common) from the repository.
 
     Then set `agents.defaults.sandbox.docker.image` to `sakha-sandbox-common:bookworm-slim`.
 
@@ -435,7 +435,7 @@ If you installed Sakha via `npm install -g sakha`, use the inline `docker build`
     scripts/sandbox-browser-setup.sh
     ```
 
-    From an npm install, build using the [`scripts/docker/sandbox/Dockerfile.browser`](https://github.com/sakha/sakha/blob/main/scripts/docker/sandbox/Dockerfile.browser) from the repository.
+    From an npm install, build using the [`scripts/docker/sandbox/Dockerfile.browser`](https://github.com/shubhamdalmia04-boop/Sakha/blob/main/scripts/docker/sandbox/Dockerfile.browser) from the repository.
 
   </Step>
 </Steps>

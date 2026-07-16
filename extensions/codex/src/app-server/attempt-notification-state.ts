@@ -10,7 +10,7 @@ import {
   isAssistantCommentaryCompletionNotification,
   isNativeToolProgressNotification,
   isNativeResponseStreamDeltaNotification,
-  isPendingOpenClawDynamicToolCompletionNotification,
+  isPendingSakhaDynamicToolCompletionNotification,
   isRawAssistantProgressNotification,
   isRawReasoningCompletionNotification,
   isRawToolOutputCompletionNotification,
@@ -95,7 +95,7 @@ export function applyCodexTurnNotificationState(params: {
   activeTurnItemIds: Set<string>;
   activeCompletionBlockerItemIds: Set<string>;
   activeAppServerTurnRequests: number;
-  pendingOpenClawDynamicToolCompletionIds: Set<string>;
+  pendingSakhaDynamicToolCompletionIds: Set<string>;
   turnCrossedToolHandoff: boolean;
   postToolRawAssistantCompletionIdleTimeoutMs: number;
   onScheduleTerminalDynamicToolReleaseCheck: () => void;
@@ -134,9 +134,9 @@ export function applyCodexTurnNotificationState(params: {
     turnWatches.isAssistantCompletionIdleWatchArmed() &&
     notification.method === "item/completed" &&
     params.activeTurnItemIds.size === 0;
-  const trackedDynamicToolCompletion = isPendingOpenClawDynamicToolCompletionNotification(
+  const trackedDynamicToolCompletion = isPendingSakhaDynamicToolCompletionNotification(
     notification,
-    params.pendingOpenClawDynamicToolCompletionIds,
+    params.pendingSakhaDynamicToolCompletionIds,
   );
   const rawToolOutputCompletion = isRawToolOutputCompletionNotification(notification);
   if (
@@ -274,7 +274,7 @@ export function applyCodexTurnNotificationState(params: {
   if (trackedDynamicToolCompletion) {
     const itemId = readNotificationItemId(notification);
     if (itemId) {
-      params.pendingOpenClawDynamicToolCompletionIds.delete(itemId);
+      params.pendingSakhaDynamicToolCompletionIds.delete(itemId);
       params.onScheduleTerminalDynamicToolReleaseCheck();
     }
   }

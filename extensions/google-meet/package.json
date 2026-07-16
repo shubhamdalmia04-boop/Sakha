@@ -4,7 +4,7 @@
   "description": "Sakha Google Meet participant plugin for joining calls through Chrome or Twilio transports.",
   "repository": {
     "type": "git",
-    "url": "https://github.com/sakha/sakha"
+    "url": "https://github.com/shubhamdalmia04-boop/Sakha"
   },
   "type": "module",
   "dependencies": {

@@ -40,7 +40,7 @@ local CLI probes, API-key presence, agents, model, and Gateway details.
 Crestodian uses the same Sakha reference discovery as regular agents. In a Git checkout,
 it points itself at local `docs/` and the local source tree. In an npm package install, it
 uses the bundled package docs and links to
-[https://github.com/sakha/sakha](https://github.com/sakha/sakha), with explicit
+[https://github.com/shubhamdalmia04-boop/Sakha](https://github.com/shubhamdalmia04-boop/Sakha), with explicit
 guidance to review source whenever the docs are not enough.
 
 ## Examples

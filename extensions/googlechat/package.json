@@ -4,7 +4,7 @@
   "description": "Sakha Google Chat channel plugin for spaces and direct messages.",
   "repository": {
     "type": "git",
-    "url": "https://github.com/sakha/sakha"
+    "url": "https://github.com/shubhamdalmia04-boop/Sakha"
   },
   "type": "module",
   "dependencies": {

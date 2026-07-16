@@ -185,8 +185,8 @@ For the generic Docker flow, see [Docker](/install/docker).
 
   <Step title="Clone the Sakha repository">
     ```bash
-    git clone https://github.com/sakha/sakha.git
-    cd sakha
+    git clone https://github.com/shubhamdalmia04-boop/Sakha.git
+    cd Sakha
     ```
 
     This guide assumes you will build a custom image to guarantee binary persistence.

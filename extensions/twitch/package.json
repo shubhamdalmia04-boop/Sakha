@@ -4,7 +4,7 @@
   "description": "Sakha Twitch channel plugin for chat and moderation workflows.",
   "repository": {
     "type": "git",
-    "url": "https://github.com/sakha/sakha"
+    "url": "https://github.com/shubhamdalmia04-boop/Sakha"
   },
   "type": "module",
   "dependencies": {

@@ -42,7 +42,7 @@ type SakhaExecOptions = NonNullable<SakhaCodingToolsOptions["exec"]>;
 /** Factory seam for constructing Sakha runtime tools without eagerly loading agent-harness. */
 export type SakhaCodingToolsFactory =
   (typeof import("sakha/plugin-sdk/agent-harness"))["createSakhaCodingTools"];
-type OpenClawDynamicTool = ReturnType<SakhaCodingToolsFactory>[number];
+type SakhaDynamicTool = ReturnType<SakhaCodingToolsFactory>[number];
 type SakhaSandboxContext = Awaited<ReturnType<typeof resolveSandboxContext>>;
 type CodexDynamicToolBuildEvent = Parameters<
   NonNullable<EmbeddedRunAttemptParams["onAgentEvent"]>
@@ -674,10 +674,10 @@ export function disableCodexPluginThreadConfig(pluginConfig?: unknown): CodexPlu
 
 /** Adds sandbox_exec/process aliases when native Code Mode cannot directly honor the sandbox. */
 export function addSandboxShellDynamicToolsIfAvailable(
-  filteredTools: OpenClawDynamicTool[],
-  allTools: OpenClawDynamicTool[],
+  filteredTools: SakhaDynamicTool[],
+  allTools: SakhaDynamicTool[],
   input: DynamicToolBuildParams,
-): OpenClawDynamicTool[] {
+): SakhaDynamicTool[] {
   if (
     !shouldExposeSandboxExecDynamicTool(input) ||
     isSandboxShellDynamicToolExcluded(input.pluginConfig)
@@ -691,7 +691,7 @@ export function addSandboxShellDynamicToolsIfAvailable(
   if (!execTool || !processTool) {
     return filteredTools;
   }
-  const sandboxExecTool: OpenClawDynamicTool = {
+  const sandboxExecTool: SakhaDynamicTool = {
     ...execTool,
     name: "sandbox_exec",
     description:
@@ -713,7 +713,7 @@ export function addSandboxShellDynamicToolsIfAvailable(
       };
     },
   };
-  const sandboxProcessTool: OpenClawDynamicTool = {
+  const sandboxProcessTool: SakhaDynamicTool = {
     ...processTool,
     name: "sandbox_process",
     description:
@@ -752,11 +752,11 @@ function isSandboxShellDynamicToolExcluded(config: CodexPluginConfig): boolean {
 }
 
 function addNodeShellDynamicToolsIfNeeded(
-  filteredTools: OpenClawDynamicTool[],
-  allTools: OpenClawDynamicTool[],
+  filteredTools: SakhaDynamicTool[],
+  allTools: SakhaDynamicTool[],
   input: DynamicToolBuildParams,
   nodePolicy: CodexNativeExecutionPolicy,
-): OpenClawDynamicTool[] {
+): SakhaDynamicTool[] {
   if (isCodexMemoryFlushRun(input.params)) {
     return filteredTools;
   }
@@ -770,7 +770,7 @@ function addNodeShellDynamicToolsIfNeeded(
   if (!execTool || !processTool) {
     return filteredTools;
   }
-  const toolsToAppend: OpenClawDynamicTool[] = [];
+  const toolsToAppend: SakhaDynamicTool[] = [];
   if (
     !isCodexDynamicToolExcluded(input.pluginConfig, ["exec", CODEX_NODE_EXEC_DYNAMIC_TOOL_NAME]) &&
     !filteredTools.some(
@@ -794,9 +794,9 @@ function addNodeShellDynamicToolsIfNeeded(
 }
 
 function createNodeExecDynamicTool(
-  execTool: OpenClawDynamicTool,
+  execTool: SakhaDynamicTool,
   configuredNode: string | undefined,
-): OpenClawDynamicTool {
+): SakhaDynamicTool {
   return {
     ...execTool,
     name: CODEX_NODE_EXEC_DYNAMIC_TOOL_NAME,
@@ -827,7 +827,7 @@ function createNodeExecDynamicTool(
   };
 }
 
-function createNodeProcessDynamicTool(processTool: OpenClawDynamicTool): OpenClawDynamicTool {
+function createNodeProcessDynamicTool(processTool: SakhaDynamicTool): SakhaDynamicTool {
   return {
     ...processTool,
     name: CODEX_NODE_PROCESS_DYNAMIC_TOOL_NAME,
@@ -850,7 +850,7 @@ function pinNodeExecDynamicToolArgs(args: unknown, configuredNode: string | unde
   };
 }
 
-function hideNodeExecDynamicToolParameters(parameters: OpenClawDynamicTool["parameters"]) {
+function hideNodeExecDynamicToolParameters(parameters: SakhaDynamicTool["parameters"]) {
   if (!parameters || typeof parameters !== "object" || Array.isArray(parameters)) {
     return parameters;
   }

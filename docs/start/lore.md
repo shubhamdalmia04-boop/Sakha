@@ -116,7 +116,7 @@ Moltbot never quite rolled off the tongue. And so, at 4am GMT, the team gathered
 
 In just 3 hours:
 
-- GitHub renamed: `github.com/sakha/sakha` ✅
+- GitHub renamed: `github.com/shubhamdalmia04-boop/Sakha` ✅
 - X handle `@sakha` secured with GOLD CHECKMARK 💰
 - npm packages released under new name
 - Docs migrated to `docs.sakha.ai`

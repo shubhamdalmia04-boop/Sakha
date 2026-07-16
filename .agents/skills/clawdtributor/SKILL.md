@@ -54,7 +54,7 @@ select m.created_at,
 from messages m
 left join members mm on mm.guild_id=m.guild_id and mm.user_id=m.author_id
 where m.channel_id='1458141495701012561'
-  and m.content like '%github.com/sakha/sakha/<pull-or-issues>/<number>%'
+  and m.content like '%github.com/shubhamdalmia04-boop/Sakha/<pull-or-issues>/<number>%'
 order by m.created_at desc
 limit 1;"
 ```
@@ -142,8 +142,8 @@ No Markdown tables. Compact bullets. Use color/risk markers:
 Required line shape:
 
 ```markdown
-- **PR #81244** `@whatsskill.` `+118/-1` `bug` 🟢 https://github.com/sakha/sakha/pull/81244 - Prevents chat action buttons from overlapping short assistant replies. Verifiable: yes. Blast: web chat rendering, low.
-- **Issue #81245** `@alice` `LOC n/a` `bug` 🟡 https://github.com/sakha/sakha/issues/81245 - Reports duplicate Telegram replies when reconnecting after gateway restart. Verifiable: partial. Blast: Telegram channel runtime, medium.
+- **PR #81244** `@whatsskill.` `+118/-1` `bug` 🟢 https://github.com/shubhamdalmia04-boop/Sakha/pull/81244 - Prevents chat action buttons from overlapping short assistant replies. Verifiable: yes. Blast: web chat rendering, low.
+- **Issue #81245** `@alice` `LOC n/a` `bug` 🟡 https://github.com/shubhamdalmia04-boop/Sakha/issues/81245 - Reports duplicate Telegram replies when reconnecting after gateway restart. Verifiable: partial. Blast: Telegram channel runtime, medium.
 ```
 
 Rules:

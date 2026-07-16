@@ -293,7 +293,7 @@ called directly with a short side-question prompt and streamed back via
 This keeps Copilot CLI sessions reserved for the agent's main turn loop, and
 keeps `/btw` behavior identical to other PI-backed runtimes. The contract is
 asserted in
-[`extensions/copilot/harness.test.ts`](https://github.com/sakha/sakha/blob/main/extensions/copilot/harness.test.ts)
+[`extensions/copilot/harness.test.ts`](https://github.com/shubhamdalmia04-boop/Sakha/blob/main/extensions/copilot/harness.test.ts)
 under `describe("runSideQuestion")`.
 
 ## Doctor

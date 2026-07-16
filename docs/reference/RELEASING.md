@@ -912,15 +912,15 @@ alerts, and OTP handling observable and prevents repeated host alerts.
 
 ## Public references
 
-- [`.github/workflows/full-release-validation.yml`](https://github.com/sakha/sakha/blob/main/.github/workflows/full-release-validation.yml)
-- [`.github/workflows/package-acceptance.yml`](https://github.com/sakha/sakha/blob/main/.github/workflows/package-acceptance.yml)
-- [`.github/workflows/sakha-npm-release.yml`](https://github.com/sakha/sakha/blob/main/.github/workflows/sakha-npm-release.yml)
-- [`.github/workflows/sakha-release-checks.yml`](https://github.com/sakha/sakha/blob/main/.github/workflows/sakha-release-checks.yml)
-- [`.github/workflows/sakha-cross-os-release-checks-reusable.yml`](https://github.com/sakha/sakha/blob/main/.github/workflows/sakha-cross-os-release-checks-reusable.yml)
-- [`scripts/resolve-sakha-package-candidate.mjs`](https://github.com/sakha/sakha/blob/main/scripts/resolve-sakha-package-candidate.mjs)
-- [`scripts/sakha-npm-release-check.ts`](https://github.com/sakha/sakha/blob/main/scripts/sakha-npm-release-check.ts)
-- [`scripts/package-mac-dist.sh`](https://github.com/sakha/sakha/blob/main/scripts/package-mac-dist.sh)
-- [`scripts/make_appcast.sh`](https://github.com/sakha/sakha/blob/main/scripts/make_appcast.sh)
+- [`.github/workflows/full-release-validation.yml`](https://github.com/shubhamdalmia04-boop/Sakha/blob/main/.github/workflows/full-release-validation.yml)
+- [`.github/workflows/package-acceptance.yml`](https://github.com/shubhamdalmia04-boop/Sakha/blob/main/.github/workflows/package-acceptance.yml)
+- [`.github/workflows/sakha-npm-release.yml`](https://github.com/shubhamdalmia04-boop/Sakha/blob/main/.github/workflows/sakha-npm-release.yml)
+- [`.github/workflows/sakha-release-checks.yml`](https://github.com/shubhamdalmia04-boop/Sakha/blob/main/.github/workflows/sakha-release-checks.yml)
+- [`.github/workflows/sakha-cross-os-release-checks-reusable.yml`](https://github.com/shubhamdalmia04-boop/Sakha/blob/main/.github/workflows/sakha-cross-os-release-checks-reusable.yml)
+- [`scripts/resolve-sakha-package-candidate.mjs`](https://github.com/shubhamdalmia04-boop/Sakha/blob/main/scripts/resolve-sakha-package-candidate.mjs)
+- [`scripts/sakha-npm-release-check.ts`](https://github.com/shubhamdalmia04-boop/Sakha/blob/main/scripts/sakha-npm-release-check.ts)
+- [`scripts/package-mac-dist.sh`](https://github.com/shubhamdalmia04-boop/Sakha/blob/main/scripts/package-mac-dist.sh)
+- [`scripts/make_appcast.sh`](https://github.com/shubhamdalmia04-boop/Sakha/blob/main/scripts/make_appcast.sh)
 
 Maintainers use the private release docs in
 [`sakha/maintainers/release/README.md`](https://github.com/sakha/maintainers/blob/main/release/README.md)

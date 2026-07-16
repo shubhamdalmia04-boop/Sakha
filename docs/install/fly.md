@@ -26,8 +26,8 @@ read_when:
   <Step title="Create the Fly app">
     ```bash
     # Clone the repo
-    git clone https://github.com/sakha/sakha.git
-    cd sakha
+    git clone https://github.com/shubhamdalmia04-boop/Sakha.git
+    cd Sakha
 
     # Create a new Fly app (pick your own name)
     fly apps create my-sakha

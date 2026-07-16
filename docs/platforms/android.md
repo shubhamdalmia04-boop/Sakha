@@ -8,14 +8,19 @@ title: "Android app"
 ---
 
 <Note>
-The official Android app is available on [Google Play](https://play.google.com/store/apps/details?id=ai.sakha.app&hl=en_IN). It is a companion node and requires a running Sakha Gateway. The source code is also available in the [Sakha repository](https://github.com/sakha/sakha) under `apps/android`; see [apps/android/README.md](https://github.com/sakha/sakha/blob/main/apps/android/README.md) for build instructions.
+This personal fork has not published the Android app to Google Play. It's a
+companion node and requires a running Sakha Gateway. Build it from source in
+the [Sakha repository](https://github.com/shubhamdalmia04-boop/Sakha) under
+`apps/android`; see
+[apps/android/README.md](https://github.com/shubhamdalmia04-boop/Sakha/blob/main/apps/android/README.md)
+for build instructions.
 </Note>
 
 ## Support snapshot
 
 - Role: companion node app (Android does not host the Gateway).
 - Gateway required: yes (run it on macOS, Linux, or Windows via WSL2).
-- Install: [Google Play](https://play.google.com/store/apps/details?id=ai.sakha.app&hl=en_IN) for the app, [Getting Started](/start/getting-started) for the Gateway, then [Pairing](/channels/pairing).
+- Install: build from source (`apps/android`, see above) for the app, [Getting Started](/start/getting-started) for the Gateway, then [Pairing](/channels/pairing).
 - Gateway: [Runbook](/gateway) + [Configuration](/gateway/configuration).
   - Protocols: [Gateway protocol](/gateway/protocol) (nodes + control plane).
 

@@ -79,7 +79,7 @@ If `pnpm test` flakes on a loaded host, rerun once before treating it as a regre
 
 ## Model latency bench (local keys)
 
-Script: [`scripts/bench-model.ts`](https://github.com/sakha/sakha/blob/main/scripts/bench-model.ts)
+Script: [`scripts/bench-model.ts`](https://github.com/shubhamdalmia04-boop/Sakha/blob/main/scripts/bench-model.ts)
 
 Usage:
 
@@ -94,7 +94,7 @@ Last run (2025-12-31, 20 runs):
 
 ## CLI startup bench
 
-Script: [`scripts/bench-cli-startup.ts`](https://github.com/sakha/sakha/blob/main/scripts/bench-cli-startup.ts)
+Script: [`scripts/bench-cli-startup.ts`](https://github.com/shubhamdalmia04-boop/Sakha/blob/main/scripts/bench-cli-startup.ts)
 
 Usage:
 
@@ -136,7 +136,7 @@ Checked-in fixture:
 
 ## Gateway startup bench
 
-Script: [`scripts/bench-gateway-startup.ts`](https://github.com/sakha/sakha/blob/main/scripts/bench-gateway-startup.ts)
+Script: [`scripts/bench-gateway-startup.ts`](https://github.com/shubhamdalmia04-boop/Sakha/blob/main/scripts/bench-gateway-startup.ts)
 
 The benchmark defaults to the built CLI entry at `dist/entry.js`; run
 `pnpm build` before using the package-script commands. To measure the source
@@ -179,7 +179,7 @@ built `dist/entry.js` results as the same baseline.
 
 ## Gateway restart bench
 
-Script: [`scripts/bench-gateway-restart.ts`](https://github.com/sakha/sakha/blob/main/scripts/bench-gateway-restart.ts)
+Script: [`scripts/bench-gateway-restart.ts`](https://github.com/shubhamdalmia04-boop/Sakha/blob/main/scripts/bench-gateway-restart.ts)
 
 The restart benchmark is supported on macOS and Linux only. It uses SIGUSR1 for
 in-process restarts and fails immediately on Windows.

@@ -121,7 +121,7 @@ RUN pnpm_config_verify_deps_before_run=false pnpm canvas:a2ui:bundle || \
      mkdir -p extensions/canvas/src/host/a2ui && \
      echo "/* A2UI bundle unavailable in this build */" > extensions/canvas/src/host/a2ui/a2ui.bundle.js && \
      echo "stub" > extensions/canvas/src/host/a2ui/.bundle.hash && \
-     rm -rf vendor/a2ui apps/shared/SakhaKit/Tools/CanvasA2UI)
+     rm -rf vendor/a2ui apps/shared/SakhaKit/Sources/SakhaKit/Resources/CanvasA2UI)
 RUN if printf '%s\n' "$SAKHA_EXTENSIONS" | tr ',' ' ' | tr ' ' '\n' | grep -qx 'qa-lab'; then \
       export SAKHA_BUILD_PRIVATE_QA=1 SAKHA_ENABLE_PRIVATE_QA_CLI=1; \
     fi && \

@@ -26,7 +26,7 @@ type SyncPluginVersionsOptions = {
 
 const SAKHA_VERSION_RANGE_RE = /^>=\d{4}\.\d{1,2}\.\d{1,2}(?:[-.][^"\s]+)?$/u;
 
-function syncOpenClawDependencyRange(
+function syncSakhaDependencyRange(
   deps: Record<string, string> | undefined,
   targetVersion: string,
 ): boolean {
@@ -138,8 +138,8 @@ export function syncPluginVersions(
     }
 
     const versionChanged = pkg.version !== targetVersion;
-    const devDependencyChanged = syncOpenClawDependencyRange(pkg.devDependencies, targetVersion);
-    const peerDependencyChanged = syncOpenClawDependencyRange(pkg.peerDependencies, targetVersion);
+    const devDependencyChanged = syncSakhaDependencyRange(pkg.devDependencies, targetVersion);
+    const peerDependencyChanged = syncSakhaDependencyRange(pkg.peerDependencies, targetVersion);
     // minHostVersion is a compatibility floor, not release alignment metadata.
     // Keep it stable unless the owning plugin intentionally raises it.
     const pluginApiChanged = syncPluginApiVersion(pkg, targetVersion);

@@ -204,15 +204,15 @@ export function readNotificationItemId(notification: CodexServerNotification): s
 }
 
 /** Detects completion for an Sakha dynamic tool result still awaited by Codex. */
-export function isPendingOpenClawDynamicToolCompletionNotification(
+export function isPendingSakhaDynamicToolCompletionNotification(
   notification: CodexServerNotification,
-  pendingOpenClawDynamicToolCompletionIds: ReadonlySet<string>,
+  pendingSakhaDynamicToolCompletionIds: ReadonlySet<string>,
 ): boolean {
   if (notification.method !== "item/completed" || !isJsonObject(notification.params)) {
     return false;
   }
   const itemId = readNotificationItemId(notification);
-  if (!itemId || !pendingOpenClawDynamicToolCompletionIds.has(itemId)) {
+  if (!itemId || !pendingSakhaDynamicToolCompletionIds.has(itemId)) {
     return false;
   }
   const item = isJsonObject(notification.params.item) ? notification.params.item : undefined;

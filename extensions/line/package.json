@@ -4,7 +4,7 @@
   "description": "Sakha LINE channel plugin for LINE Bot API chats.",
   "repository": {
     "type": "git",
-    "url": "https://github.com/sakha/sakha"
+    "url": "https://github.com/shubhamdalmia04-boop/Sakha"
   },
   "type": "module",
   "dependencies": {

@@ -1670,7 +1670,7 @@ export async function runCodexAppServerAttempt(
   const turnAttemptIdleTimeoutMs = Math.max(100, Math.floor(params.timeoutMs));
   let nativeHookRelayLastRenewedAt = 0;
   let activeAppServerTurnRequests = 0;
-  const pendingOpenClawDynamicToolCompletionIds = new Set<string>();
+  const pendingSakhaDynamicToolCompletionIds = new Set<string>();
   const activeTurnItemIds = new Set<string>();
   const activeCompletionBlockerItemIds = new Set<string>();
   const activeFinalizationHookRunIds = new Set<string>();
@@ -1787,7 +1787,7 @@ export async function runCodexAppServerAttempt(
         currentTurnHadNonTerminalDynamicToolResult,
         activeAppServerTurnRequests,
         activeTurnItemIdsCount: activeTurnItemIds.size,
-        pendingOpenClawDynamicToolCompletionIdsCount: pendingOpenClawDynamicToolCompletionIds.size,
+        pendingSakhaDynamicToolCompletionIdsCount: pendingSakhaDynamicToolCompletionIds.size,
       })
     ) {
       return;
@@ -1833,7 +1833,7 @@ export async function runCodexAppServerAttempt(
       const action = resolveTerminalDynamicToolBatchAction({
         activeAppServerTurnRequests,
         activeTurnItemIdsCount: activeTurnItemIds.size,
-        pendingOpenClawDynamicToolCompletionIdsCount: pendingOpenClawDynamicToolCompletionIds.size,
+        pendingSakhaDynamicToolCompletionIdsCount: pendingSakhaDynamicToolCompletionIds.size,
         currentTurnHadNonTerminalDynamicToolResult,
         hasPendingTerminalDynamicToolRelease: pendingTerminalDynamicToolRelease !== undefined,
       });
@@ -2004,7 +2004,7 @@ export async function runCodexAppServerAttempt(
       activeTurnItemIds,
       activeCompletionBlockerItemIds,
       activeAppServerTurnRequests,
-      pendingOpenClawDynamicToolCompletionIds,
+      pendingSakhaDynamicToolCompletionIds,
       turnCrossedToolHandoff,
       postToolRawAssistantCompletionIdleTimeoutMs,
       onScheduleTerminalDynamicToolReleaseCheck: scheduleTerminalDynamicToolReleaseCheck,
@@ -2060,7 +2060,7 @@ export async function runCodexAppServerAttempt(
             activeAppServerTurnRequests === 0 &&
             activeTurnItemIds.size === 0 &&
             activeCompletionBlockerItemIds.size === 0 &&
-            pendingOpenClawDynamicToolCompletionIds.size === 0 &&
+            pendingSakhaDynamicToolCompletionIds.size === 0 &&
             projector.hasLatestTerminalAssistantCandidateText();
           if (canArmProjectedAssistantCompletion) {
             // Receive-time arming can expire while an earlier queued projection
@@ -2107,7 +2107,7 @@ export async function runCodexAppServerAttempt(
           activeAppServerTurnRequests === 0 &&
           activeTurnItemIds.size === 0 &&
           activeCompletionBlockerItemIds.size === 0 &&
-          pendingOpenClawDynamicToolCompletionIds.size === 0 &&
+          pendingSakhaDynamicToolCompletionIds.size === 0 &&
           projector.hasLatestTerminalAssistantCandidateText();
         if (canRearmAssistantCompletionWatch) {
           turnWatches.armAssistantCompletionIdleWatch({
@@ -2378,7 +2378,7 @@ export async function runCodexAppServerAttempt(
       armCompletionWatchOnResponse = true;
       markCurrentTurnRequestProgress();
       turnCrossedToolHandoff = true;
-      pendingOpenClawDynamicToolCompletionIds.add(call.callId);
+      pendingSakhaDynamicToolCompletionIds.add(call.callId);
       trajectoryRecorder?.recordEvent("tool.call", {
         threadId: call.threadId,
         turnId: call.turnId,
@@ -2527,7 +2527,7 @@ export async function runCodexAppServerAttempt(
             durationMs: toolDurationMs,
           });
         }
-        pendingOpenClawDynamicToolCompletionIds.delete(call.callId);
+        pendingSakhaDynamicToolCompletionIds.delete(call.callId);
         if (response.terminate === true) {
           scheduleTurnReleaseAfterTerminalDynamicTool({
             call,
@@ -2542,7 +2542,7 @@ export async function runCodexAppServerAttempt(
         }
         return protocolResponse as JsonValue;
       } catch (error) {
-        pendingOpenClawDynamicToolCompletionIds.delete(call.callId);
+        pendingSakhaDynamicToolCompletionIds.delete(call.callId);
         if (
           !terminalDiagnosticObserved &&
           !hasPendingDynamicToolTerminalDiagnostic({
@@ -3108,7 +3108,7 @@ export async function runCodexAppServerAttempt(
       activeAppServerTurnRequests === 0 &&
       activeTurnItemIds.size === 0 &&
       activeCompletionBlockerItemIds.size === 0 &&
-      pendingOpenClawDynamicToolCompletionIds.size === 0 &&
+      pendingSakhaDynamicToolCompletionIds.size === 0 &&
       activeFinalizationHookRunIds.size === 0 &&
       unsettledFinalizationHookCount === 0 &&
       rejectedFinalizationHookAssistant === undefined;

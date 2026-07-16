@@ -20,5 +20,5 @@ without making you scan the raw changelog first.
 Use the curated notes when you want the product story. Use the raw history when
 you need compact maintainer accounting:
 
-- [GitHub releases](https://github.com/sakha/sakha/releases)
-- [CHANGELOG.md](https://github.com/sakha/sakha/blob/main/CHANGELOG.md)
+- [GitHub releases](https://github.com/shubhamdalmia04-boop/Sakha/releases)
+- [CHANGELOG.md](https://github.com/shubhamdalmia04-boop/Sakha/blob/main/CHANGELOG.md)

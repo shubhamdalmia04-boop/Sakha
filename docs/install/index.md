@@ -117,8 +117,8 @@ If you already manage Node yourself:
 For contributors or anyone who wants to run from a local checkout:
 
 ```bash
-git clone https://github.com/sakha/sakha.git
-cd sakha
+git clone https://github.com/shubhamdalmia04-boop/Sakha.git
+cd Sakha
 pnpm install && pnpm build && pnpm ui:build
 pnpm link --global
 sakha onboard --install-daemon

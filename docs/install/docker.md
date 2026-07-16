@@ -33,7 +33,18 @@ Docker is **optional**. Use it only if you want a containerized gateway or to va
     ./scripts/docker/setup.sh
     ```
 
-    This builds the gateway image locally. To use a pre-built image instead:
+    This builds the gateway image locally -- the working path for this
+    personal fork. The rest of this section (pre-built GHCR/Docker Hub
+    images) describes upstream OpenClaw's release automation, which this
+    fork doesn't run: no images are published under `sakha/sakha` or
+    `ghcr.io/sakha/sakha` for this repo, so `export SAKHA_IMAGE=...` to
+    either of those will just fail to pull. Build locally instead.
+
+    <Warning>
+    The commands below assume a real release pipeline publishing images,
+    which this fork does not have set up. Skip to [Manual
+    flow](#manual-flow) below, or build locally as shown above.
+    </Warning>
 
     ```bash
     export SAKHA_IMAGE="ghcr.io/sakha/sakha:latest"
@@ -41,7 +52,7 @@ Docker is **optional**. Use it only if you want a containerized gateway or to va
     ```
 
     Pre-built images are published first to the
-    [GitHub Container Registry](https://github.com/sakha/sakha/pkgs/container/sakha).
+    [GitHub Container Registry](https://github.com/shubhamdalmia04-boop/Sakha/pkgs/container/sakha).
     GHCR is the primary registry for release automation, pinned deployments,
     and provenance checks. The same release workflow also publishes an official
     Docker Hub mirror at `sakha/sakha` for hosts that prefer Docker Hub:
@@ -652,7 +663,7 @@ For npm installs without a source checkout, see [Sandboxing § Images and setup]
 <AccordionGroup>
   <Accordion title="Image missing or sandbox container not starting">
     Build the sandbox image with
-    [`scripts/sandbox-setup.sh`](https://github.com/sakha/sakha/blob/main/scripts/sandbox-setup.sh)
+    [`scripts/sandbox-setup.sh`](https://github.com/shubhamdalmia04-boop/Sakha/blob/main/scripts/sandbox-setup.sh)
     (source checkout) or the inline `docker build` command from [Sandboxing § Images and setup](/gateway/sandboxing#images-and-setup) (npm install),
     or set `agents.defaults.sandbox.docker.image` to your custom image.
     Containers are auto-created per session on demand.
